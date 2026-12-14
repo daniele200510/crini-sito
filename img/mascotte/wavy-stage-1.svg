@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="565 140 1780 2020">
+  <defs>
+    <linearGradient id="Sfumatura_senza_nome_77" data-name="Sfumatura senza nome 77" x1="1904.819" y1="1210.991" x2="1841.001" y2="1321.526" gradientUnits="userSpaceOnUse">
+      <stop offset=".351" stop-color="#443220"/>
+      <stop offset=".827" stop-color="#1d1d1b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="Sfumatura_senza_nome_77-2" data-name="Sfumatura senza nome 77" x1="995.35" y1="1211.756" x2="1059.592" y2="1323.026" xlink:href="#Sfumatura_senza_nome_77"/>
+    <linearGradient id="Sfumatura_senza_nome_73" data-name="Sfumatura senza nome 73" x1="1907.461" y1="1074.269" x2="1907.461" y2="1359.853" gradientUnits="userSpaceOnUse">
+      <stop offset=".548" stop-color="#48301c"/>
+      <stop offset=".85" stop-color="#1d1d1b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="Sfumatura_senza_nome_73-2" data-name="Sfumatura senza nome 73" x1="998.797" y1="1075.985" x2="998.797" y2="1359.572" xlink:href="#Sfumatura_senza_nome_73"/>
+    <linearGradient id="Sfumatura_senza_nome_99" data-name="Sfumatura senza nome 99" x1="1021.784" y1="1145.392" x2="1108.154" y2="1294.989" gradientUnits="userSpaceOnUse">
+      <stop offset=".236" stop-color="#49321f"/>
+      <stop offset=".371" stop-color="#49321f"/>
+      <stop offset=".609" stop-color="#1d1d1b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="Sfumatura_senza_nome_106" data-name="Sfumatura senza nome 106" x1="1291.016" y1="1129.418" x2="1385.503" y2="1293.073" gradientTransform="translate(3181.1271) scale(-1 1)" gradientUnits="userSpaceOnUse">
+      <stop offset=".236" stop-color="#49321f"/>
+      <stop offset=".371" stop-color="#49321f"/>
+      <stop offset=".609" stop-color="#1d1d1b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="Sfumatura_senza_nome_418" data-name="Sfumatura senza nome 418" x1="1032.849" y1="1313.57" x2="1863.57" y2="1313.57" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e73232"/>
+      <stop offset=".036" stop-color="#cc5130"/>
+      <stop offset=".082" stop-color="#b0732d"/>
+      <stop offset=".13" stop-color="#998d2c"/>
+      <stop offset=".178" stop-color="#89a02a"/>
+      <stop offset=".228" stop-color="#80ac2a"/>
+      <stop offset=".281" stop-color="#7db02a"/>
+      <stop offset=".669" stop-color="#f18f34"/>
+      <stop offset=".888" stop-color="#e95f32"/>
+      <stop offset="1" stop-color="#e3312d"/>
+    </linearGradient>
+  </defs>
+<g id="default_wavy_hair_stage_1">
+      <path id="default_wavy_hair_stage_1_main" d="M1834.579,1559.704c68.623-.033,134.487-23.031,128.436-84.509,19.355-40.913-5.792-84.993-41.921-108.658-31.608-82.033,17.27-182.738-110.434-213.217,30.286-21.532,52.803-36.464,41.822-71.96-310.329,111.199-292.583-238.35-479.774-197.897-59.293,12.814-101.145,64.797-119.045,129.373-33.744-17.507-67.439-33.615-99.123-26.399-33.923,7.726-55.624,32.021-77.091,52.771-30.48,29.46-28.171,82.363-26.819,127.739-64.684,44.346-88.427,114.862-63.634,191.444-39.93,35.972-48.608,86.862-18.324,128.245-4.385,35.329,23.004,52.501,53.003,56.862,25.532,11.091,55.365,18.181,87.646,23.516-82.23,49.752-325.78-26.25-208.534-264.836-34.024-64.092-59.465-129.966-50.657-201.76,26.593-216.759,236.296-311.568,329.96-264.686,51.118-83.915,135.654-147.881,222.512-166.67,107.738-23.305,217.362-1.828,265.568,101.554,53.655,169.905,255.097,39.31,249.876,136.529,70.314,25.366,136.079,80.159,155.751,154.667,21.538,81.573,9.248,163.216-26.08,241.131,18.54,37.729,34.874,77.79,14.535,123.135-9.949,26.778-38.021,55.002-71.543,73.243.261,36.612-10.479,46.959-34.912,63.427-29.363,19.791-78.999,15.623-121.219-3.043Z" fill="#7f4924"/>
+      <path id="default_wavy_hair_stage_1_shadow" d="M1834.579,1559.704c48.537-15.45,93.032-43.391,102.95-80.369,17.484-65.183-16.259-78.518-65.595-95.54,15.308-63.57,13.949-132.241-30.562-186.541-37.986-46.341-100.488-69.026-165.637-68.003-111.013,1.743-116.654-228.359-204.583-89.694-23.294-52.569-62.317-78.47-113.061-75.242-49.259,3.134-87.193,37.431-102.967,84.951-42.18-20.819-89.768-21.932-126.961,6.406-33.102,25.221-54.383,74.008-46.325,119.257-80.726,33.786-100.156,118.088-62.418,195.265-62.03,50.559-72.359,135.801,16.991,179.111-154.265-16.073-115.085-166.383-49.415-190.915-24.793-76.582-20.406-149.506,44.278-193.853-24.717-51.796,13.744-224.463,202.838-179.75,93.808-204.034,300.511-152.165,411.008,37.514,60.146,103.245,188.978,81.445,216.729,39.168,5.034,41.609-15.667,75.724-51.189,91.85,127.703,30.48,112.607,147.288,110.434,213.217,141.085,96.755-4.608,220.145-86.515,193.167Z" fill="#56341d"/>
+    </g>
+</svg>

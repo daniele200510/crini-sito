@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="565 140 1780 2020">
+  <defs>
+    <linearGradient id="Sfumatura_senza_nome_77" data-name="Sfumatura senza nome 77" x1="1904.819" y1="1210.991" x2="1841.001" y2="1321.526" gradientUnits="userSpaceOnUse">
+      <stop offset=".351" stop-color="#443220"/>
+      <stop offset=".827" stop-color="#1d1d1b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="Sfumatura_senza_nome_77-2" data-name="Sfumatura senza nome 77" x1="995.35" y1="1211.756" x2="1059.592" y2="1323.026" xlink:href="#Sfumatura_senza_nome_77"/>
+    <linearGradient id="Sfumatura_senza_nome_73" data-name="Sfumatura senza nome 73" x1="1907.461" y1="1074.269" x2="1907.461" y2="1359.853" gradientUnits="userSpaceOnUse">
+      <stop offset=".548" stop-color="#48301c"/>
+      <stop offset=".85" stop-color="#1d1d1b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="Sfumatura_senza_nome_73-2" data-name="Sfumatura senza nome 73" x1="998.797" y1="1075.985" x2="998.797" y2="1359.572" xlink:href="#Sfumatura_senza_nome_73"/>
+    <linearGradient id="Sfumatura_senza_nome_99" data-name="Sfumatura senza nome 99" x1="1021.784" y1="1145.392" x2="1108.154" y2="1294.989" gradientUnits="userSpaceOnUse">
+      <stop offset=".236" stop-color="#49321f"/>
+      <stop offset=".371" stop-color="#49321f"/>
+      <stop offset=".609" stop-color="#1d1d1b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="Sfumatura_senza_nome_106" data-name="Sfumatura senza nome 106" x1="1291.016" y1="1129.418" x2="1385.503" y2="1293.073" gradientTransform="translate(3181.1271) scale(-1 1)" gradientUnits="userSpaceOnUse">
+      <stop offset=".236" stop-color="#49321f"/>
+      <stop offset=".371" stop-color="#49321f"/>
+      <stop offset=".609" stop-color="#1d1d1b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="Sfumatura_senza_nome_418" data-name="Sfumatura senza nome 418" x1="1032.849" y1="1313.57" x2="1863.57" y2="1313.57" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e73232"/>
+      <stop offset=".036" stop-color="#cc5130"/>
+      <stop offset=".082" stop-color="#b0732d"/>
+      <stop offset=".13" stop-color="#998d2c"/>
+      <stop offset=".178" stop-color="#89a02a"/>
+      <stop offset=".228" stop-color="#80ac2a"/>
+      <stop offset=".281" stop-color="#7db02a"/>
+      <stop offset=".669" stop-color="#f18f34"/>
+      <stop offset=".888" stop-color="#e95f32"/>
+      <stop offset="1" stop-color="#e3312d"/>
+    </linearGradient>
+  </defs>
+<g id="mascotte_arms">
+    <path id="left_arm_main" d="M1112.107,1600.026l-44.97,84.123c15.896,16.386,22.048,41.154,13.394,62.123-3.596,8.712-11.878,13.389-20.418,11.61-7.645-1.592-11.318-9.89-14.444-18.835-5.434,12.802-14.962,23.827-29.275,21.682-7.75-1.162-13.45-7.888-15.583-13.601-3-8.034-1.027-15.716,2.45-23.819-7.203-.048-14.021-2.544-17.558-8.19-3.836-6.124-4.67-13.996-1.227-20.986,8.35-16.953,27.945-25.54,47.609-24.693l51.995-97.1,28.026,27.685Z" fill="#f28f80"/>
+    <path id="left_arm_shadow" d="M1129.102,1567.849l-16.995,32.177-28.026-27.685,2.271-4.177,23.419-42.695c9.744,8.823,18.843,16.075,29.911,21.769l-10.579,20.612Z" fill="#ec6452"/>
+    <path id="right_arm_shadow" d="M1817.073,1568.395l9.656,18.287-22.347,38.141-30.6-57.471-10.872-21.188c11.918-6.035,19.634-15.172,29.118-24.909l25.045,47.139Z" fill="#ec6452"/>
+    <path id="right_arm_main" d="M1804.382,1624.823l22.347-38.141,44.295,82.837c19.261-.792,37.742,7.205,47.188,23.198,4.023,6.811,3.638,15.279.06,21.604-3.653,6.457-11.097,8.929-18.75,9.144,7.378,14.075,4.101,32.617-11.32,36.866-14.638,4.033-25.464-8.238-30.705-21.373-3.219,9.28-7.279,17.724-15.405,19.085-8.076,1.353-16.238-3.45-19.724-11.682-8.916-21.059-2.904-45.919,13.592-62.227l-31.578-59.311Z" fill="#f28f80"/>
+  </g>
+</svg>

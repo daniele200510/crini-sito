@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Termini di Servizio ed EULA — Crini</title>
+<meta name="description" content="Termini di Servizio e Contratto di Licenza con l'Utente Finale (EULA) per l'app iOS Crini e il sito crini.app, comprensivi delle condizioni per l'abbonamento Crini Pro e delle clausole Apple App Store.">
+<meta name="theme-color" content="#F6EDDD">
+<link rel="icon" href="../img/icona.png">
+<link rel="preload" href="../font/Unbounded-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../font/Unbounded-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Unbounded;src:url(../font/Unbounded-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Unbounded;src:url(../font/Unbounded-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:Unbounded;src:url(../font/Unbounded-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+
+:root{
+  color-scheme:light;
+  --crema:#F6EDDD;
+  --carta:#FFF9F0;
+  --nero:#17110B;
+  --tenue:#5F5446;
+  --tenue-scuro:#BBAE9B;
+  --arancio:#FF6A13;
+  --filo:#E7DAC5;
+  --f-head:Unbounded,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-body:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--crema);color:var(--nero);font:400 16px/1.7 var(--f-body);-webkit-font-smoothing:antialiased}
+a{color:var(--nero);text-decoration-color:var(--arancio);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:#9E3B00}
+:focus-visible{outline:3px solid var(--arancio);outline-offset:3px;border-radius:10px}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:960px;margin:0 auto;padding:20px max(5vw,16px) 10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 20px/1 var(--f-head);letter-spacing:-.02em}
+.logo img{width:38px;height:38px;border-radius:10px;display:block}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{text-decoration:none;font:500 13px/1 var(--f-head);padding:10px 13px;border-radius:99px;transition:background-color .2s}
+.nav a:hover,.nav a[aria-current="page"]{background:rgba(23,17,11,.08);color:var(--nero)}
+
+main{max-width:960px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) clamp(56px,8vw,96px)}
+.hero-doc{margin-bottom:28px}
+.occhiello{display:inline-block;font:500 12px/1.2 var(--f-head);letter-spacing:.04em;text-transform:uppercase;color:var(--tenue);margin-bottom:10px}
+h1{font:600 clamp(26px,4vw,40px)/1.12 var(--f-head);letter-spacing:-.025em;margin:0}
+.meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--tenue)}
+.lead{margin-top:16px;font-size:17px;color:var(--tenue);max-width:65ch}
+
+.indice{background:rgba(255,249,240,.65);border:1px solid var(--filo);border-radius:20px;padding:18px 22px;margin:24px 0 32px}
+.indice strong{display:block;font:600 13px/1.3 var(--f-head);text-transform:uppercase;letter-spacing:.04em;color:var(--tenue);margin-bottom:10px}
+.indice ol{margin:0;padding-left:20px;columns:2;column-gap:28px;font-size:14.5px}
+.indice li{margin-bottom:6px;break-inside:avoid}
+@media(max-width:680px){.indice ol{columns:1}}
+
+.doc{background:var(--carta);border-radius:28px;padding:clamp(22px,3.6vw,44px);box-shadow:0 28px 56px -36px rgba(80,50,15,.32)}
+.doc section{padding-top:28px;margin-top:28px;border-top:1px solid var(--filo)}
+.doc section:first-child{padding-top:0;margin-top:0;border-top:0}
+.doc h2{font:600 clamp(18px,2.2vw,22px)/1.25 var(--f-head);letter-spacing:-.02em;margin:0 0 12px}
+.doc h3{font:600 15.5px/1.35 var(--f-head);letter-spacing:-.01em;margin:20px 0 8px}
+.doc p{margin:0 0 12px}
+.doc p:last-child{margin-bottom:0}
+.doc ul,.doc ol{margin:8px 0 14px;padding-left:20px}
+.doc li{margin-bottom:7px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--crema);padding:1px 6px;border-radius:6px}
+
+.callout{background:var(--crema);border-left:4px solid var(--arancio);border-radius:0 16px 16px 0;padding:14px 18px;margin:16px 0;font-size:15px}
+
+footer{background:var(--nero);color:var(--crema);padding:34px max(5vw,16px)}
+.foot-in{max-width:960px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px 24px;font-size:13px;color:var(--tenue-scuro)}
+.foot-links{display:flex;flex-wrap:wrap;gap:10px 18px}
+.foot-links a{color:var(--crema);text-decoration:none;font:500 12.5px/1 var(--f-head)}
+.foot-links a:hover{color:var(--arancio)}
+
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="../index.html"><img src="../img/icona.png" width="38" height="38" alt="">Crini</a>
+  <nav class="nav" aria-label="Documenti legali">
+    <a href="../index.html">Home</a>
+    <a href="../privacy/index.html">Privacy</a>
+    <a href="index.html" aria-current="page">Termini ed EULA</a>
+    <a href="../supporto/index.html">Supporto</a>
+  </nav>
+</header>
+
+<main>
+  <header class="hero-doc">
+    <span class="occhiello">Documenti legali · Licenza d’uso</span>
+    <h1>Termini di Servizio ed EULA</h1>
+    <div class="meta">
+      <span><strong>Ultimo aggiornamento:</strong> 14 dicembre 2026</span>
+      <span><strong>Versione:</strong> 1.0</span>
+      <span><strong>App:</strong> Crini per iOS (<code>com.crini.app</code>) e sito <code>crini.app</code></span>
+    </div>
+    <p class="lead">Questi Termini di Servizio e Contratto di Licenza con l’Utente Finale («Termini» o «EULA») regolano l’uso dell’app iOS Crini e del sito web crini.app. Utilizzando l’app o creando un account accetti integralmente questi Termini.</p>
+  </header>
+
+  <nav class="indice" aria-label="Indice dei Termini">
+    <strong>Indice</strong>
+    <ol>
+      <li><a href="#fornitore">Fornitore del servizio e accettazione</a></li>
+      <li><a href="#requisiti">Requisiti di età e account</a></li>
+      <li><a href="#servizio">Descrizione del servizio e avviso non medico</a></li>
+      <li><a href="#abbonamento">Abbonamento Crini Pro, rinnovi e rimborsi</a></li>
+      <li><a href="#contenuti">Contenuti dell’utente, foto locali e Salone virtuale</a></li>
+      <li><a href="#ai">Analisi mensile con AI (Riccap AI)</a></li>
+      <li><a href="#condotta">Uso consentito e divieti</a></li>
+      <li><a href="#ip">Proprietà intellettuale e licenze di terze parti</a></li>
+      <li><a href="#apple-eula">Clausole di licenza obbligatorie Apple (EULA iOS)</a></li>
+      <li><a href="#responsabilita">Disponibilità e limitazione di responsabilità</a></li>
+      <li><a href="#chiusura">Sospensione e chiusura dell’account</a></li>
+      <li><a href="#modifiche">Modifiche ai presenti Termini</a></li>
+      <li><a href="#legge">Legge applicabile e foro competente</a></li>
+    </ol>
+  </nav>
+
+  <article class="doc">
+    <section id="fornitore">
+      <h2>1. Fornitore del servizio e accettazione</h2>
+      <!-- Nota per il titolare: quando attivi indirizzo professionale/P.IVA (coerente col profilo Trader DSA su App Store Connect), aggiungili qui sotto. -->
+      <p>L’applicazione mobile <strong>Crini</strong> (<code>com.crini.app</code>) e il sito web <strong>https://crini.app</strong> sono sviluppati e gestiti da <strong>Daniele Colautti</strong> (Italia), contattabile all’indirizzo email <a href="mailto:supporto@crini.app">supporto@crini.app</a> (e <a href="mailto:privacy@crini.app">privacy@crini.app</a> per questioni relative alla protezione dei dati personali).</p>
+      <p>Scaricando, installando o utilizzando Crini dichiari di aver letto e accettato i presenti Termini ed EULA, nonché di aver preso visione della nostra <a href="../privacy/index.html">Informativa sulla Privacy</a>. Se non accetti i presenti Termini, non utilizzare l’applicazione.</p>
+    </section>
+
+    <section id="requisiti">
+      <h2>2. Requisiti di età e account</h2>
+      <ul>
+        <li><strong>Età minima:</strong> per creare un account e utilizzare Crini devi avere almeno <strong>14 anni</strong> (o l’età minima superiore eventualmente richiesta dalla legge del tuo Stato UE di residenza, salvo valida autorizzazione di chi esercita la responsabilità genitoriale). Per sottoscrivere abbonamenti a pagamento tramite App Store si applicano inoltre i requisiti e gli strumenti di controllo parentale dell’ID Apple (come «Chiedi di acquistare»).</li>
+        <li><strong>Creazione e sicurezza dell’account:</strong> puoi accedere tramite Email e password, Accedi con Apple o Accedi con Google. Sei responsabile di mantenere riservate le credenziali del tuo account e di tutte le attività svolte tramite esso.</li>
+        <li><strong>Accuratezza:</strong> ti impegni a fornire informazioni veritiere in fase di registrazione e a segnalarci tempestivamente qualsiasi uso non autorizzato del tuo account scrivendo a <a href="mailto:supporto@crini.app">supporto@crini.app</a>.</li>
+      </ul>
+    </section>
+
+    <section id="servizio">
+      <h2>3. Descrizione del servizio e avviso non medico</h2>
+      <p>Crini è un’applicazione di organizzazione personale della routine di cura dei capelli: consente di impostare il proprio Ritmo, ricalcolare la settimana intorno a impegni e allenamenti, registrare le giornate nel Calendario/Diario, catalogare i propri prodotti, salvare e ripetere i propri passaggi con <em>Ricrea</em>, consultare il riepilogo mensile <em>Riccap</em> e personalizzare la propria mascotte con la serie giornaliera.</p>
+
+      <div class="callout">
+        <strong>Avviso importante — Nessuna consulenza medica, dermatologica o tricologica:</strong> Crini non è un dispositivo medico e non offre pareri, diagnosi, trattamenti o prescrizioni di natura medica, dermatologica o tricologica. Ogni suggerimento mostrato nell’app — inclusi gli avvisi legati al meteo, le informazioni sui prodotti o ingredienti (INCI) e le eventuali letture mensili generate dall’AI — ha finalità esclusivamente informativa e di organizzazione cosmetica quotidiana. In presenza di patologie del cuoio capelluto, caduta anomala dei capelli, reazioni allergiche o irritazioni, rivolgiti sempre a un medico, dermatologo o professionista sanitario qualificato.
+      </div>
+    </section>
+
+    <section id="abbonamento">
+      <h2>4. Abbonamento Crini Pro, rinnovi, disdetta e rimborsi</h2>
+      <h3>4.1 Accesso tramite abbonamento (Crini Pro)</h3>
+      <p>Dopo la configurazione iniziale (onboarding), l’utilizzo delle funzionalità dell’app richiede un abbonamento attivo a <strong>Crini Pro</strong>. L’abbonamento è disponibile in formula <strong>Annuale</strong> o <strong>Mensile</strong>, al prezzo esatto visualizzato nella schermata di acquisto dell’app nella tua valuta locale e confermato dal foglio di pagamento Apple prima dell’addebito.</p>
+
+      <h3>4.2 Fatturazione e rinnovo automatico</h3>
+      <ul>
+        <li>Il pagamento viene addebitato sul tuo account <strong>ID Apple</strong> al momento della conferma dell’acquisto.</li>
+        <li>L’abbonamento <strong>si rinnova automaticamente</strong> per un periodo di uguale durata e allo stesso prezzo, a meno che il rinnovo automatico non venga disattivato almeno <strong>24 ore prima</strong> della scadenza del periodo in corso.</li>
+        <li>L’addebito del rinnovo avviene sull’account ID Apple entro le 24 ore precedenti la scadenza del periodo corrente.</li>
+      </ul>
+
+      <h3>4.3 Eventuali prove gratuite o offerte introduttive</h3>
+      <p>Qualora su App Store Connect venga resa disponibile una prova gratuita o un’offerta introduttiva, la sua durata e il prezzo successivo vengono mostrati chiaramente prima della conferma solo agli utenti idonei secondo i criteri Apple. L’eventuale parte residua non goduta di una prova gratuita si perde nel momento in cui l’utente sottoscrive un abbonamento a pagamento.</p>
+
+      <h3>4.4 Gestione, disdetta e ripristino</h3>
+      <ul>
+        <li>Puoi gestire o disdire l’abbonamento in qualsiasi momento dalle impostazioni del tuo dispositivo Apple: <strong>Impostazioni › [il tuo nome] › Abbonamenti › Crini</strong> (oppure toccando lo stato Crini Pro nella schermata Profilo dell’app). La disdetta blocca il rinnovo successivo e lascia attivo l’accesso fino alla fine del periodo già pagato.</li>
+        <li>La disinstallazione dell’app o l’eliminazione dell’account Crini <strong>non disdicono automaticamente l’abbonamento Apple</strong>: ricordati sempre di annullarlo dalle impostazioni Abbonamenti di iOS.</li>
+        <li>Se cambi iPhone o reinstalli l’app con lo stesso account, puoi usare il comando <strong>«Ripristina»</strong> presente nella schermata Crini Pro per riallineare un abbonamento attivo.</li>
+      </ul>
+
+      <h3>4.5 Recesso e rimborsi</h3>
+      <p>Poiché tutti gli acquisti in-app sono gestiti e fatturati direttamente da Apple tramite App Store, non abbiamo accesso ai tuoi mezzi di pagamento e non possiamo emettere rimborsi diretti. Eventuali richieste di recesso o rimborso devono essere inviate ad Apple tramite <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a>, nel rispetto dei Termini e Condizioni dei Servizi Media di Apple e dei diritti inderogabili riconosciuti ai consumatori dalla normativa europea e italiana (D.Lgs. 206/2005 — Codice del Consumo).</p>
+
+      <h3>4.6 Variazioni di prezzo</h3>
+      <p>Possiamo modificare in futuro i prezzi degli abbonamenti. Eventuali aumenti si applicheranno esclusivamente ai rinnovi successivi nel rispetto delle regole di preavviso e consenso di Apple App Store; in caso di disaccordo potrai sempre disdire prima della data di rinnovo.</p>
+    </section>
+
+    <section id="contenuti">
+      <h2>5. Contenuti dell’utente, foto locali e Salone virtuale</h2>
+      <ul>
+        <li><strong>Proprietà dei tuoi contenuti:</strong> resti l’unico titolare dei contenuti che inserisci nell’app (note, ricette <em>Ricrea</em>, elenco prodotti, foto). Ci concedi esclusivamente una licenza tecnica limitata, non esclusiva e revocabile per archiviare, elaborare e visualizzare tali contenuti al solo fine di fornirti il servizio (inclusa l’eventuale lettura mensile AI, solo se da te espressamente autorizzata).</li>
+        <li><strong>Custodia delle foto locali:</strong> le foto dei capelli e dei prodotti sono salvate solo sul tuo dispositivo (e, se l’opzione è attiva per i capelli, in copia nell’album «Crini» dell’app Foto). Poiché Crini non carica né custodisce copie delle foto sui propri server, sei l’unico responsabile del backup del tuo dispositivo o della tua libreria iCloud/Foto; Crini non può recuperare foto perse per smarrimento, guasto o ripristino del telefono.</li>
+        <li><strong>Monete virtuali, Salone e Guardaroba:</strong> le monete ottenute registrando le giornate e gli accessori della mascotte sono elementi ludici <strong>esclusivamente virtuali</strong>: non possono essere acquistati con denaro reale, non hanno alcun valore economico, non sono trasferibili a terzi e non danno diritto ad alcun rimborso o conversione in denaro.</li>
+      </ul>
+    </section>
+
+    <section id="ai">
+      <h2>6. Funzionalità opzionali con Intelligenza Artificiale (Riccap AI)</h2>
+      <p>La lettura mensile con AI nel <em>Riccap</em> è facoltativa e si attiva solo su consenso esplicito, revocabile in ogni momento dalle Impostazioni. L’utente riconosce che i contenuti generati da modelli di intelligenza artificiale sono prodotti automaticamente a partire dalle note e dai dati registrati nel mese: possono risultare incompleti o imprecisi e vanno valutati con il proprio buon senso. Resta vietato inserire nelle note destinate all’analisi dati sanitari sensibili o dati personali di terzi senza base giuridica.</p>
+    </section>
+
+    <section id="condotta">
+      <h2>7. Uso consentito e divieti</h2>
+      <p>Ti impegni a utilizzare Crini esclusivamente per uso personale e non commerciale, nel rispetto della legge e dei presenti Termini. È vietato:</p>
+      <ul>
+        <li>copiare, decompilare, effettuare reverse engineering, modificare o creare opere derivate dal codice, dagli algoritmi o dalle risorse grafiche dell’app, salvo nei limiti inderogabili consentiti dalla legge;</li>
+        <li>aggirare o tentare di aggirare misure di sicurezza, controlli di autenticazione, limiti di frequenza (rate-limit) o il sistema di verifica degli abbonamenti;</li>
+        <li>utilizzare sistemi automatizzati, bot o scraping per accedere alle API o ai server di Crini;</li>
+        <li>usare l’app in modo illecito, fraudolento o lesivo dei diritti di terzi.</li>
+      </ul>
+    </section>
+
+    <section id="ip">
+      <h2>8. Proprietà intellettuale e licenze di terze parti</h2>
+      <p>Il nome <strong>Crini</strong>, il logo, le mascotte, le illustrazioni, l’interfaccia, i testi, la struttura e il codice dell’applicazione e del sito sono protetti dalle leggi sul diritto d’autore e sulla proprietà intellettuale e appartengono a Daniele Colautti o ai rispettivi licenzianti. Nessun diritto di proprietà intellettuale è trasferito all’utente oltre alla licenza d’uso descritta nei presenti Termini.</p>
+      <p>Crini integra dati e risorse di terze parti soggetti alle rispettive licenze e attribuzioni:</p>
+      <ul>
+        <li><strong>Dati meteorologici:</strong> forniti tramite <strong>Apple WeatherKit</strong> (<a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener noreferrer">fonti dati Apple WeatherKit</a>).</li>
+        <li><strong>Dati prodotti da scansione barcode:</strong> ove provenienti da <a href="https://world.openbeautyfacts.org" target="_blank" rel="noopener noreferrer">Open Beauty Facts</a>, sono resi disponibili sotto licenza <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener noreferrer">Open Database License (ODbL)</a>. Crini non garantisce la completezza o l’aggiornamento continuo delle schede prodotto e degli INCI forniti da database pubblici: verifica sempre l’etichetta fisica del prodotto prima dell’uso.</li>
+        <li><strong>Font tipografici:</strong> il carattere <em>Unbounded</em> è distribuito sotto licenza SIL Open Font License 1.1.</li>
+      </ul>
+    </section>
+
+    <section id="apple-eula">
+      <h2>9. Clausole di licenza obbligatorie Apple (EULA iOS)</h2>
+      <p>Poiché Crini è distribuita tramite l’App Store di Apple Inc. («Apple»), le seguenti clausole formano parte integrante e vincolante del presente Contratto di Licenza con l’Utente Finale (EULA):</p>
+      <ol>
+        <li><strong>Riconoscimento tra le parti:</strong> il presente EULA è stipulato esclusivamente tra l’Utente e Daniele Colautti (Crini), e non con Apple. Daniele Colautti (Crini), e non Apple, è l’unico responsabile dell’applicazione Crini e dei suoi contenuti. Laddove il presente EULA preveda regole di utilizzo meno restrittive o in conflitto con i Termini e Condizioni dei Servizi Media di Apple, prevalgono questi ultimi.</li>
+        <li><strong>Ambito della licenza:</strong> la licenza concessa all’Utente per Crini è limitata a una licenza non trasferibile, personale e non esclusiva per utilizzare l’applicazione su qualsiasi dispositivo a marchio Apple che l’Utente possiede o controlla, nei limiti consentiti dalle Regole di Utilizzo stabilite nei Termini e Condizioni dei Servizi Media di Apple (fatta salva la possibilità di accesso da parte di altri account associati all’acquirente tramite «In famiglia» o acquisti in volume, ove applicabile).</li>
+        <li><strong>Manutenzione e supporto:</strong> Daniele Colautti (Crini) è l’unico responsabile della fornitura di eventuali servizi di manutenzione e supporto relativi a Crini, come indicato nei presenti Termini o richiesto dalla legge applicabile. L’Utente e Crini riconoscono che Apple non ha alcun obbligo di fornire servizi di manutenzione o supporto in relazione all’applicazione.</li>
+        <li><strong>Garanzia:</strong> Daniele Colautti (Crini) è l’unico responsabile per eventuali garanzie di prodotto, espresse o implicite per legge, nella misura in cui non siano efficacemente escluse. In caso di mancata conformità di Crini a qualsiasi garanzia applicabile, l’Utente può darne comunicazione ad Apple e Apple rimborserà l’eventuale prezzo di acquisto dell’applicazione; nella misura massima consentita dalla legge applicabile, Apple non avrà alcun altro obbligo di garanzia rispetto a Crini, e qualsiasi altro reclamo, perdita, responsabilità, danno, costo o spesa attribuibile alla mancata conformità a una garanzia resterà di esclusiva responsabilità di Crini.</li>
+        <li><strong>Reclami relativi al prodotto:</strong> l’Utente e Crini riconoscono che Crini, e non Apple, è responsabile di gestire qualsiasi reclamo dell’Utente o di terzi relativo all’applicazione o al possesso e/o utilizzo della stessa da parte dell’Utente, inclusi, a titolo esemplificativo: (i) reclami per responsabilità da prodotto; (ii) qualsiasi contestazione relativa alla mancata conformità dell’applicazione a requisiti legali o regolamentari applicabili; e (iii) reclami derivanti da norme a tutela dei consumatori, sulla privacy o normative analoghe.</li>
+        <li><strong>Diritti di proprietà intellettuale:</strong> l’Utente e Crini riconoscono che, in caso di reclami di terzi secondo cui Crini o il possesso e l’utilizzo di Crini da parte dell’Utente violino diritti di proprietà intellettuale di tali terzi, Crini — e non Apple — sarà l’unico responsabile dell’indagine, della difesa, della transazione e dell’adempimento di qualsiasi pretesa per violazione della proprietà intellettuale.</li>
+        <li><strong>Conformità legale:</strong> l’Utente dichiara e garantisce che: (i) non si trova in un Paese soggetto a embargo da parte del governo degli Stati Uniti d’America o designato dal governo degli Stati Uniti come Paese che sostiene il terrorismo; e (ii) non è inserito in alcun elenco di soggetti proibiti o soggetti a restrizioni del governo degli Stati Uniti.</li>
+        <li><strong>Nome e recapiti dello Sviluppatore:</strong> domande, reclami o segnalazioni dell’Utente relativi a Crini devono essere indirizzati a: <strong>Daniele Colautti (Crini), Italia</strong> — email <a href="mailto:supporto@crini.app">supporto@crini.app</a> (per richieste privacy: <a href="mailto:privacy@crini.app">privacy@crini.app</a>).</li>
+        <li><strong>Termini di accordi con terze parti:</strong> l’Utente deve rispettare tutti i termini contrattuali di terze parti applicabili durante l’utilizzo di Crini (ad esempio, il contratto con il proprio operatore di telefonia o dati mobili).</li>
+        <li><strong>Terzo beneficiario:</strong> l’Utente e Crini riconoscono e accettano che Apple e le società controllate di Apple sono terzi beneficiari del presente EULA e che, con l’accettazione dei presenti Termini da parte dell’Utente, Apple avrà il diritto (e si riterrà che abbia accettato tale diritto) di far valere il presente EULA nei confronti dell’Utente in qualità di terzo beneficiario dello stesso.</li>
+      </ol>
+      <p>Ove sulla scheda App Store di Crini sia attivo l’EULA standard di Apple (<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple Standard EULA</a>), i presenti Termini si applicano ad integrazione dello stesso per tutti gli aspetti specifici del servizio Crini.</p>
+    </section>
+
+    <section id="responsabilita">
+      <h2>10. Disponibilità del servizio e limitazione di responsabilità</h2>
+      <p>Ci impegniamo a mantenere Crini funzionante, sicura e aggiornata, ma non possiamo garantire che l’app o i servizi di terze parti collegati (come meteo, lookup barcode o analisi AI) siano sempre esenti da interruzioni, ritardi o errori tecnici.</p>
+      <p>Nella misura massima consentita dalla legge applicabile, l’applicazione è fornita «così com’è» e «come disponibile». Crini non risponde di danni indiretti, consequenziali, perdita di dati salvati solo localmente sul dispositivo (incluse le foto locali) o esiti estetici derivanti dall’uso di prodotti cosmetici o routine scelte dall’utente.</p>
+      <p><strong>Diritti inderogabili del consumatore:</strong> nessuna clausola dei presenti Termini esclude o limita la nostra responsabilità per dolo, colpa grave, morte o lesioni personali, né pregiudica i diritti inderogabili riconosciuti al consumatore dalla legge italiana ed europea (inclusa la garanzia legale di conformità per i servizi digitali ai sensi degli artt. 135-octies e ss. del Codice del Consumo).</p>
+    </section>
+
+    <section id="chiusura">
+      <h2>11. Sospensione e chiusura dell’account</h2>
+      <p>Puoi chiudere ed eliminare definitivamente il tuo account in qualsiasi momento direttamente dall’app (<em>Profilo › Impostazioni › Elimina account</em> oppure <em>Account › Elimina account</em> nella schermata Crini Pro). Ci riserviamo il diritto di sospendere o chiudere un account in caso di violazione grave o reiterata dei presenti Termini, abuso tecnico delle infrastrutture o frode, dandone comunicazione all’utente ove consentito dalla legge.</p>
+    </section>
+
+    <section id="modifiche">
+      <h2>12. Modifiche ai presenti Termini</h2>
+      <p>Possiamo aggiornare i presenti Termini per adeguarli a nuove funzioni dell’app o a modifiche normative. La versione aggiornata è sempre pubblicata a questo indirizzo con l’indicazione della data di «Ultimo aggiornamento». Per modifiche sostanziali informeremo gli utenti con adeguato preavviso; se non intendi accettarle, potrai disdire l’abbonamento prima del rinnovo ed eliminare il tuo account.</p>
+    </section>
+
+    <section id="legge">
+      <h2>13. Legge applicabile e foro competente</h2>
+      <p>I presenti Termini sono regolati dalla <strong>legge italiana</strong>, fatta salva l’applicazione delle norme imperative di protezione del consumatore del Paese di residenza abituale dell’utente nell’Unione Europea (Regolamento CE n. 593/2008 «Roma I»).</p>
+      <p>Per qualsiasi controversia relativa ai presenti Termini, qualora l’utente agisca in qualità di consumatore, è competente in via esclusiva e inderogabile il giudice del luogo di residenza o di domicilio del consumatore (art. 66-bis del D.Lgs. 206/2005). Prima di ricorrere all’autorità giudiziaria, ti invitiamo a contattarci a <a href="mailto:supporto@crini.app">supporto@crini.app</a> per cercare una soluzione rapida e amichevole.</p>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <span>© 2026 Crini — Daniele Colautti</span>
+    <div class="foot-links">
+      <a href="../index.html">Home</a>
+      <a href="../privacy/index.html">Privacy</a>
+      <a href="index.html">Termini ed EULA</a>
+      <a href="../supporto/index.html">Supporto</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

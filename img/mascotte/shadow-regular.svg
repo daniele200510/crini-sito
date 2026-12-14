@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="565 140 1780 2020">
+  <defs>
+    <linearGradient id="Sfumatura_senza_nome_77" data-name="Sfumatura senza nome 77" x1="1904.819" y1="1210.991" x2="1841.001" y2="1321.526" gradientUnits="userSpaceOnUse">
+      <stop offset=".351" stop-color="#443220"/>
+      <stop offset=".827" stop-color="#1d1d1b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="Sfumatura_senza_nome_77-2" data-name="Sfumatura senza nome 77" x1="995.35" y1="1211.756" x2="1059.592" y2="1323.026" xlink:href="#Sfumatura_senza_nome_77"/>
+    <linearGradient id="Sfumatura_senza_nome_73" data-name="Sfumatura senza nome 73" x1="1907.461" y1="1074.269" x2="1907.461" y2="1359.853" gradientUnits="userSpaceOnUse">
+      <stop offset=".548" stop-color="#48301c"/>
+      <stop offset=".85" stop-color="#1d1d1b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="Sfumatura_senza_nome_73-2" data-name="Sfumatura senza nome 73" x1="998.797" y1="1075.985" x2="998.797" y2="1359.572" xlink:href="#Sfumatura_senza_nome_73"/>
+    <linearGradient id="Sfumatura_senza_nome_99" data-name="Sfumatura senza nome 99" x1="1021.784" y1="1145.392" x2="1108.154" y2="1294.989" gradientUnits="userSpaceOnUse">
+      <stop offset=".236" stop-color="#49321f"/>
+      <stop offset=".371" stop-color="#49321f"/>
+      <stop offset=".609" stop-color="#1d1d1b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="Sfumatura_senza_nome_106" data-name="Sfumatura senza nome 106" x1="1291.016" y1="1129.418" x2="1385.503" y2="1293.073" gradientTransform="translate(3181.1271) scale(-1 1)" gradientUnits="userSpaceOnUse">
+      <stop offset=".236" stop-color="#49321f"/>
+      <stop offset=".371" stop-color="#49321f"/>
+      <stop offset=".609" stop-color="#1d1d1b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="Sfumatura_senza_nome_418" data-name="Sfumatura senza nome 418" x1="1032.849" y1="1313.57" x2="1863.57" y2="1313.57" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e73232"/>
+      <stop offset=".036" stop-color="#cc5130"/>
+      <stop offset=".082" stop-color="#b0732d"/>
+      <stop offset=".13" stop-color="#998d2c"/>
+      <stop offset=".178" stop-color="#89a02a"/>
+      <stop offset=".228" stop-color="#80ac2a"/>
+      <stop offset=".281" stop-color="#7db02a"/>
+      <stop offset=".669" stop-color="#f18f34"/>
+      <stop offset=".888" stop-color="#e95f32"/>
+      <stop offset="1" stop-color="#e3312d"/>
+    </linearGradient>
+  </defs>
+<g id="shadow_only_regular">
+    <ellipse cx="1452.194" cy="1939.616" rx="403.652" ry="178.504" opacity=".2"/>
+  </g>
+</svg>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scarica Crini — App Store</title>
+<meta name="description" content="Apri Crini su App Store per organizzare la tua routine capelli intorno ai tuoi impegni.">
+<meta name="theme-color" content="#F6EDDD">
+<!-- Appena l'app è su App Store, decommenta e inserisci il tuo Apple App ID numerico: -->
+<!-- <meta name="apple-itunes-app" content="app-id=INSERISCI_APP_ID"> -->
+<link rel="icon" href="../img/icona.png">
+<link rel="preload" href="../font/Unbounded-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../font/Unbounded-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Unbounded;src:url(../font/Unbounded-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Unbounded;src:url(../font/Unbounded-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:Unbounded;src:url(../font/Unbounded-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+
+:root{
+  color-scheme:light;
+  --crema:#F6EDDD;
+  --carta:#FFF9F0;
+  --nero:#17110B;
+  --tenue:#5F5446;
+  --arancio:#FF6A13;
+  --filo:#E7DAC5;
+  --f-head:Unbounded,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-body:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%;background:var(--crema);color:var(--nero);font:400 16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:calc(24px + env(safe-area-inset-top,0px)) 18px calc(28px + env(safe-area-inset-bottom,0px))}
+a{color:inherit}
+
+/* Freccia animata in alto a destra verso i 3 puntini di TikTok */
+.freccia-box{
+  position:fixed;
+  top:calc(10px + env(safe-area-inset-top,0px));
+  right:16px;
+  display:none;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:4px;
+  z-index:10;
+  pointer-events:none;
+}
+.freccia-box.on{display:flex}
+.freccia-svg{width:46px;height:46px;color:var(--arancio);animation:punta 1.15s ease-in-out infinite}
+.freccia-pill{background:var(--nero);color:var(--crema);font:600 11.5px/1.2 var(--f-head);padding:6px 11px;border-radius:99px;box-shadow:0 10px 24px -10px rgba(23,17,11,.55)}
+@keyframes punta{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,-7px)}}
+
+.card{
+  width:min(100%,440px);
+  background:var(--carta);
+  border:1.5px solid var(--filo);
+  border-radius:30px;
+  padding:clamp(24px,5vw,34px);
+  text-align:center;
+  box-shadow:0 30px 60px -34px rgba(80,50,15,.38);
+}
+.brand{display:inline-flex;align-items:center;gap:10px;font:600 18px/1 var(--f-head);text-decoration:none;margin-bottom:18px}
+.brand img{width:36px;height:36px;border-radius:10px;display:block}
+.mascotte{width:132px;height:auto;margin:0 auto 14px;display:block}
+
+h1{font:600 clamp(21px,5vw,26px)/1.18 var(--f-head);letter-spacing:-.02em;margin:0}
+.sub{margin:10px auto 0;font-size:15px;color:var(--tenue);max-width:32ch}
+
+.passi{margin:22px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;text-align:left}
+.passi li{display:flex;align-items:center;gap:12px;background:var(--crema);border-radius:18px;padding:12px 14px;font-size:14.5px;line-height:1.4}
+.num{flex:none;width:28px;height:28px;border-radius:99px;background:var(--nero);color:var(--crema);display:grid;place-items:center;font:600 13px/1 var(--f-head)}
+.dots{display:inline-flex;align-items:center;justify-content:center;padding:2px 8px;border-radius:8px;background:var(--nero);color:var(--crema);font:600 13px/1.1 var(--f-head);letter-spacing:1px;vertical-align:1px}
+
+.azioni{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:52px;padding:10px 22px;border-radius:16px;border:0;cursor:pointer;
+  background:var(--nero);color:var(--crema);text-decoration:none;
+  font:600 14.5px/1.2 var(--f-head);transition:background-color .2s,color .2s;
+}
+.btn:hover{background:var(--arancio);color:var(--nero)}
+.btn.arancio{background:var(--arancio);color:var(--nero)}
+.btn.arancio:hover{background:var(--nero);color:var(--crema)}
+.btn-sec{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:8px 16px;border-radius:14px;border:1.5px solid var(--filo);
+  background:transparent;color:var(--tenue);text-decoration:none;cursor:pointer;
+  font:500 13.5px/1.2 var(--f-head);transition:border-color .2s,color .2s;
+}
+.btn-sec:hover{border-color:var(--nero);color:var(--nero)}
+
+.stato{margin-top:14px;font-size:13px;color:var(--tenue);min-height:1.4em}
+.nascosto{display:none!important}
+.foot{margin-top:20px;font-size:12px;color:var(--tenue);display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.foot a{text-decoration:none}
+.foot a:hover{text-decoration:underline}
+
+@media (prefers-reduced-motion: reduce){
+  .freccia-svg{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="freccia-box" id="freccia" aria-hidden="true">
+  <svg class="freccia-svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 36C20 34 30 26 36 10"/>
+    <path d="M24 12L36 10L39 22"/>
+  </svg>
+  <span class="freccia-pill">Tocca qui •••</span>
+</div>
+
+<main class="card">
+  <a class="brand" href="../index.html">
+    <img src="../img/icona.png" width="36" height="36" alt="">
+    <span>Crini</span>
+  </a>
+
+  <!-- Vista 1: browser interno di TikTok / Instagram / Facebook -->
+  <section id="vistaInApp" class="nascosto">
+    <img class="mascotte" src="../img/dopo-nati.png" width="492" height="480" alt="">
+    <h1>Apri nel browser per scaricare Crini</h1>
+    <p class="sub">Da qui l’App Store viene bloccato. Ci vogliono due tocchi:</p>
+    <ol class="passi">
+      <li><span class="num">1</span><span>Tocca i tre puntini <span class="dots">•••</span> in alto a destra.</span></li>
+      <li><span class="num">2</span><span>Scegli <strong>«Apri nel browser»</strong>: si aprirà subito su App Store.</span></li>
+    </ol>
+    <div class="azioni">
+      <button type="button" class="btn-sec" id="copiaLink">Copia il link</button>
+      <a class="btn-sec" href="../index.html">Scopri prima come funziona</a>
+    </div>
+    <p class="stato" id="statoCopia" aria-live="polite"></p>
+  </section>
+
+  <!-- Vista 2: browser normale (Safari / Chrome) → apre App Store automaticamente appena APP_STORE_ID è impostato -->
+  <section id="vistaBrowser" class="nascosto">
+    <img class="mascotte" src="../img/dopo-nati.png" width="492" height="480" alt="">
+    <h1 id="titoloBrowser">Apertura su App Store…</h1>
+    <p class="sub" id="subBrowser">Se non si apre automaticamente entro un secondo, tocca il bottone qui sotto.</p>
+    <div class="azioni">
+      <a class="btn arancio" id="btnStore" href="../index.html">Apri Crini su App Store</a>
+      <a class="btn-sec" href="../index.html">Vai al sito crini.app</a>
+    </div>
+  </section>
+</main>
+
+<nav class="foot" aria-label="Informazioni legali">
+  <a href="../index.html">Home</a>
+  <a href="../privacy/index.html">Privacy</a>
+  <a href="../termini/index.html">Termini ed EULA</a>
+  <a href="../supporto/index.html">Supporto</a>
+</nav>
+
+<script>
+{
+  // Inserisci qui l'ID numerico di Crini su App Store appena è pubblicata (es. '6741234567').
+  // Finché è vuoto mostra la schermata «In arrivo su App Store».
+  const APP_STORE_ID = '';
+
+  const params = new URLSearchParams(location.search);
+  const testMode = params.get('test'); // ?test=tiktok oppure ?test=browser per provare in anteprima
+  const ua = navigator.userAgent || '';
+  const isInApp = testMode === 'tiktok'
+    || (testMode !== 'browser' && /BytedanceWebview|TikTok|musical_ly|Aweme|ByteLocale|Instagram|FBAN|FBAV|FB_IAB|Snapchat|Line\//i.test(ua));
+
+  const vistaInApp = document.getElementById('vistaInApp');
+  const vistaBrowser = document.getElementById('vistaBrowser');
+  const freccia = document.getElementById('freccia');
+
+  if (isInApp) {
+    vistaInApp.classList.remove('nascosto');
+    freccia.classList.add('on');
+    const btnCopia = document.getElementById('copiaLink');
+    const statoCopia = document.getElementById('statoCopia');
+    btnCopia.addEventListener('click', async () => {
+      const url = location.href.split('?')[0];
+      try {
+        await navigator.clipboard.writeText(url);
+        statoCopia.textContent = 'Link copiato: incollalo in Safari.';
+      } catch {
+        statoCopia.textContent = url;
+      }
+    });
+  } else {
+    vistaBrowser.classList.remove('nascosto');
+    const btnStore = document.getElementById('btnStore');
+    const titolo = document.getElementById('titoloBrowser');
+    const sub = document.getElementById('subBrowser');
+
+    if (APP_STORE_ID) {
+      const storeUrl = `https://apps.apple.com/it/app/id${encodeURIComponent(APP_STORE_ID)}`;
+      btnStore.href = storeUrl;
+      // Su iOS Safari apre automaticamente il foglio/app App Store.
+      if (testMode !== 'browser') {
+        setTimeout(() => { window.location.replace(storeUrl); }, 180);
+      }
+    } else {
+      titolo.textContent = 'Crini arriva presto su App Store';
+      sub.textContent = 'La tua routine capelli, organizzata intorno ai tuoi impegni. Intanto scopri come funziona.';
+      btnStore.textContent = 'Scopri Crini';
+      btnStore.href = '../index.html';
+    }
+  }
+}
+</script>
+</body>
+</html>

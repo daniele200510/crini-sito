@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crini</title>
+<meta name="description" content="Crini organizza la tua routine capelli intorno ai tuoi impegni: lavaggi nei giorni giusti, ricalcoli quando cambia qualcosa, il tuo metodo perfetto con Ricrea, il Riccap del mese e una mascotte che cresce con te.">
+<meta name="theme-color" content="#F6EDDD">
+<link rel="icon" href="img/icona.png">
+<link rel="preload" href="font/Unbounded-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="font/Unbounded-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Unbounded;src:url(font/Unbounded-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Unbounded;src:url(font/Unbounded-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:Unbounded;src:url(font/Unbounded-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+
+:root{color-scheme:light;--crema:#F6EDDD;--carta:#FFF9F0;--nero:#17110B;--nero2:#241B13;--tenue:#5F5446;--tenue-scuro:#BBAE9B;--arancio:#FF6A13;--filo:#E7DAC5;--f:Unbounded,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--crema);color:var(--nero);font:400 16px/1.65 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,h4{font-weight:600;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(30px,4.1vw,50px);line-height:1.08}
+h2{font-size:clamp(26px,3.1vw,40px);line-height:1.12}
+h3{font-size:18px;line-height:1.3}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+b,strong{font-weight:600}
+:focus-visible{outline:3px solid var(--arancio);outline-offset:3px;border-radius:12px}
+
+main,.band{overflow-x:clip}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.scuro{background:var(--nero);color:var(--crema)}
+.lead{font-size:clamp(15px,1.3vw,17px);color:var(--tenue);max-width:36em;margin-top:18px}
+.scuro .lead{color:var(--tenue-scuro)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px);align-items:center}
+.split.giro>:first-child{order:2}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}.split.giro>:first-child{order:0}}
+.esempio{margin-top:14px;font-size:13px;color:var(--tenue)}
+
+/* Sticker: fustellati, ombra calda, fermi (l'ombra non si anima) */
+.stk{position:absolute;pointer-events:none;transform:rotate(var(--r,0deg));filter:drop-shadow(0 5px 5px rgba(84,56,24,.24));z-index:3}
+.cartellino{position:absolute;top:-12px;right:18px;z-index:4;transform:rotate(5deg);background:var(--carta);border:1.5px solid var(--nero);border-radius:8px;padding:1px 10px;font-size:13px;font-weight:500}
+
+/* Testata */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:22px;line-height:1}
+.logo img{width:40px;height:40px;border-radius:11px}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:500;font-size:14px;padding:10px 14px;border-radius:99px;transition:background-color .2s}
+.nav a:hover{background:rgba(23,17,11,.07)}
+@media(max-width:760px){.nav{display:none}}
+
+/* Le tessere dell'app */
+.tile{display:grid;place-items:center;aspect-ratio:1;width:100%;border-radius:24%;background:var(--l);border:1.5px solid var(--s);color:var(--s)}
+.tile svg{width:56%;height:56%}
+.nm{display:block;margin-top:7px;font-size:13px;font-weight:500;line-height:1.2;white-space:nowrap;letter-spacing:-.02em}
+
+/* Bottoni a pillola, scelte */
+.scelte{display:flex;flex-wrap:wrap;gap:8px}
+.scelte button{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--nero);background:transparent;font-weight:500;font-size:14px;cursor:pointer;transition:background-color .2s,color .2s}
+.scelte button[aria-pressed=true]{background:var(--nero);color:var(--crema)}
+
+/* Hero */
+.hero{padding-top:clamp(36px,6vw,84px)}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:30px}
+.store{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:8px 22px 8px 16px;border-radius:16px;background:var(--nero);color:var(--crema);font-weight:600;line-height:1.2}
+.store svg{width:26px;height:26px;color:var(--arancio)}
+.store small{display:block;font-weight:400;font-size:12px;opacity:.75}
+.cta a{font-weight:500;font-size:15px;text-decoration-color:var(--arancio);text-decoration-thickness:2px;text-underline-offset:6px}
+
+.demo-box{position:relative;margin-top:clamp(96px,9vw,124px)}
+.demo{position:relative;background:var(--carta);border-radius:30px;padding:clamp(16px,2.4vw,28px);box-shadow:0 30px 60px -30px rgba(80,50,15,.38),0 2px 6px rgba(80,50,15,.07)}
+.peek{position:absolute;right:7%;bottom:calc(100% - 26px);width:clamp(104px,13vw,160px);z-index:2;pointer-events:none}
+.demo-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px;min-height:40px}
+.evento{display:inline-flex;align-items:center;gap:8px;padding:8px 16px 8px 12px;border-radius:99px;background:var(--nero);color:var(--crema);font-weight:500;font-size:14px;line-height:1.25;opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.evento.on{opacity:1;transform:none}
+.evento svg{width:18px;height:18px;flex:none;color:var(--arancio);stroke-width:2.4}
+.stato{font-size:12px;font-weight:500;color:var(--tenue);white-space:nowrap}
+.stato.va{color:var(--nero)}
+.stato.va::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--arancio);vertical-align:1px}
+@media(max-width:440px){.stato{display:none}}
+
+.settimana{position:relative;transition:opacity .2s}
+.settimana.fade{opacity:0}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(5px,1.1vw,12px);padding-bottom:42px;text-align:center}
+.day,.d{position:relative}
+.dl{display:block;margin-bottom:8px;font-size:12px;font-weight:500;color:var(--tenue)}
+.slot{position:relative;perspective:520px}
+.card{display:grid;transform-style:preserve-3d;transition:transform .62s cubic-bezier(.45,.05,.25,1) var(--d,0ms)}
+.card.r{transform:rotateX(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face+.face{transform:rotateX(180deg)}
+.sign{position:absolute;top:-11px;right:-9px;z-index:2;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--arancio);color:var(--nero);border:2.5px solid var(--carta);opacity:0;transform:translateY(-18px) scale(.5);transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.sign.on{opacity:1;transform:none}
+.sign svg{width:15px;height:15px;stroke-width:2.6}
+.note{position:absolute;left:50%;top:calc(100% + 9px);z-index:2;padding:3px 9px;border-radius:99px;border:1.5px dashed var(--nero);background:var(--carta);font-size:12px;font-weight:500;line-height:1.35;white-space:nowrap;opacity:0;transform:translateX(-50%) scale(.85);transition:opacity .25s,transform .4s cubic-bezier(.3,1.5,.5,1),background-color .25s,border-color .25s}
+.note.on{opacity:1;transform:translateX(-50%)}
+.note.good{background:var(--arancio);border:1.5px solid var(--arancio)}
+.snap,.snap *{transition:none!important}
+.sweep{position:absolute;inset:26px -6px 42px;overflow:hidden;border-radius:18px;pointer-events:none}
+.sweep i{position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,rgba(255,106,19,0),rgba(255,106,19,.26),rgba(255,106,19,0));transform:translateX(-110%)}
+.sweep.go i{transform:translateX(360%);transition:transform 1.05s cubic-bezier(.5,0,.3,1)}
+.frase{min-height:3.3em;font-size:15px;font-weight:500;line-height:1.55;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .4s}
+.frase.on{opacity:1;transform:none}
+.chiave{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;font-weight:500;color:var(--tenue)}
+.chiave span{display:inline-flex;align-items:center;gap:6px}
+.chiave .tile{width:20px;border-radius:6px}
+.demo .chiave{display:none;margin:-26px 0 14px}
+.demo .scelte{margin-top:14px}
+@media(max-width:600px){.week .nm{display:none}.demo .chiave{display:flex}}
+@media(max-width:520px){.sign{width:22px;height:22px;top:-9px;right:-7px;border-width:2px}.sign svg{width:12px;height:12px}.note{font-size:11px;padding:2px 6px}}
+
+/* Il problema: due schede, ognuna con la sua settimana */
+.testa{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.testa img{width:clamp(104px,13vw,160px);flex:none;transform:rotate(4deg);margin-bottom:-10px}
+.due{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(16px,2vw,24px);margin-top:clamp(28px,4vw,48px)}
+.pcard{position:relative;display:flex;flex-direction:column;background:var(--carta);border-radius:28px;padding:clamp(20px,2.6vw,30px);box-shadow:0 30px 60px -34px rgba(80,50,15,.38)}
+.pcard h3{font-size:clamp(18px,1.7vw,21px);padding-right:64px}
+.pcard .demo-top{margin:14px 0 18px;min-height:0}
+.pcard .nm{display:none}
+.pcard .chiave{margin:-4px 0 14px}
+.pfrase{min-height:6.6em;font-size:14px;font-weight:500;line-height:1.6}
+.pfrase b{display:block}
+.pfrase b.con::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--arancio);vertical-align:1px}
+.pcard .scelte{margin-top:auto;padding-top:16px}
+.vivo .tira .tile{animation:tira 1.1s ease-in-out infinite}
+@keyframes tira{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg) scale(1.04)}75%{transform:rotate(5deg) scale(1.04)}}
+@media(max-width:520px){.pfrase{min-height:8em}.due{margin-top:44px}}
+
+/* La soluzione (fascia nera) */
+.tre{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(16px,2vw,24px);margin-top:clamp(28px,4vw,48px)}
+.scard{position:relative;display:flex;flex-direction:column;gap:12px;background:var(--nero2);border-radius:28px;padding:clamp(20px,2.6vw,30px)}
+.scard p{color:var(--tenue-scuro);font-size:15px}
+.vis{min-height:210px;display:flex;flex-direction:column;justify-content:center;margin-bottom:10px}
+.vassoio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px;text-align:center}
+.vassoio .tile{width:min(100%,58px);margin:0 auto}
+.vassoio .nm{color:var(--crema)}
+.vivo .vassoio>div{animation:entra .55s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i)*70ms)}
+@keyframes entra{from{opacity:0;transform:translateY(12px) scale(.8)}}
+.slider{--p:0}
+.binario{position:relative;height:36px;border-radius:99px;background:#3B2F23;padding:4px}
+.rail{position:relative;width:calc(100% - 28px);height:28px}
+.mover{width:100%;height:28px;transform:translateX(calc(var(--p)*50%));transition:transform .55s cubic-bezier(.5,0,.2,1)}
+.knob{display:block;width:28px;height:28px;border-radius:50%;background:var(--arancio);box-shadow:0 0 0 5px rgba(255,106,19,.22)}
+.fermate{display:flex;justify-content:space-between;gap:6px;margin-top:12px}
+.fermate button{min-height:44px;padding:0 2px;border:0;background:none;color:var(--tenue-scuro);font-weight:500;font-size:12px;line-height:1.25;cursor:pointer;transition:color .25s}
+.fermate button[aria-pressed=true]{color:var(--crema)}
+.fermate button:nth-child(2){text-align:center}
+.fermate button:last-child{text-align:right}
+.oggi{display:flex;flex-direction:column;gap:12px}
+.riga{display:flex;align-items:center;gap:14px;background:#30251A;border-radius:18px;padding:10px 14px}
+.riga .lab{width:62px;font-size:12px;font-weight:500;color:var(--tenue-scuro)}
+.riga .slot{width:46px;flex:none}
+.riga .face{display:flex;align-items:center;gap:12px;width:200px}
+.riga .face .tile{width:46px;flex:none}
+.riga .nm{margin:0;font-size:14px;color:var(--crema)}
+.bottoni{display:flex;gap:8px}
+.bottoni span{flex:1;display:grid;place-items:center;min-height:40px;border-radius:12px;border:1.5px solid #4A3C2D;font-size:13px;font-weight:500;transition:background-color .25s,color .25s,border-color .25s}
+.bottoni .premuto{background:var(--arancio);border-color:var(--arancio);color:var(--nero)}
+.domani{opacity:0;transform:translateY(-10px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.domani.on{opacity:1;transform:none}
+.domani .nm small{display:block;font-size:12px;font-weight:400;color:var(--tenue-scuro)}
+
+/* Ricrea */
+.ricrea-vis{position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:clamp(14px,2vw,24px);align-items:center}
+@media(max-width:600px){.ricrea-vis{grid-template-columns:minmax(0,1fr)}}
+.log{position:relative;display:grid;background:var(--carta);border-radius:24px;padding:20px;box-shadow:0 20px 40px -26px rgba(80,50,15,.4)}
+.fase{grid-area:1/1;display:flex;flex-direction:column;gap:14px;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.fase.via{opacity:0;transform:translateY(10px);pointer-events:none}
+.log-h{display:flex;align-items:center;gap:12px;padding-right:40px}
+.log-h .tile{width:42px;flex:none}
+.log-h b{display:block;font-size:15px;line-height:1.25}
+.log-h small{display:block;font-size:12px;color:var(--tenue)}
+.campo small{display:block;font-size:12px;color:var(--tenue);margin-bottom:6px}
+.campo div{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-block;padding:4px 10px;border-radius:99px;border:1.5px solid var(--filo);font-size:12px;font-weight:500}
+.chip.top{background:var(--arancio);border-color:var(--arancio)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:auto;border-radius:14px;background:var(--nero);color:var(--crema);font-weight:500;font-size:14px;transition:background-color .3s,color .3s}
+.btn.fatto{background:var(--arancio);color:var(--nero)}
+.btn svg{width:18px;height:18px;stroke-width:2.6}
+.ricetta{display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;border:1.5px dashed var(--nero);font-size:13px;line-height:1.35}
+.ricetta svg{width:22px;height:22px;flex:none;color:var(--arancio)}
+.mazzo{position:relative;height:250px}
+.mazzo::before,.mazzo::after{content:"";position:absolute;inset:10px 6px 0;border-radius:24px;background:#EADCC6;transform:rotate(3.5deg)}
+.mazzo::after{background:#F1E5D2;transform:rotate(-2.5deg)}
+.step{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:space-between;background:var(--carta);border-radius:24px;padding:22px;box-shadow:0 18px 36px -24px rgba(80,50,15,.45);opacity:0;transform:translateX(22px) rotate(3deg);transition:opacity .35s,transform .55s cubic-bezier(.2,.8,.2,1)}
+.step.on{opacity:1;transform:none}
+.step.via{opacity:0;transform:translateX(-22px) rotate(-3deg)}
+.step .k{font-size:12px;font-weight:500;color:var(--tenue)}
+.step h4{font-size:clamp(20px,2.2vw,26px);line-height:1.15;margin-top:6px}
+.step p{font-size:15px;margin-top:10px;line-height:1.55}
+.step.finale{background:var(--nero);color:var(--crema)}
+.step.finale .k{color:var(--tenue-scuro)}
+.step.finale h4::after{content:" ✓";color:var(--arancio)}
+.punti{display:flex;gap:6px}
+.punti i{display:block;height:6px;flex:1;border-radius:99px;background:var(--filo)}
+.punti i.on,.finale .punti i{background:var(--arancio)}
+.attesa{position:absolute;inset:0;z-index:1;display:grid;place-items:center;text-align:center;border-radius:24px;background:var(--carta);color:var(--tenue);font-size:14px;font-weight:500;padding:20px;transition:opacity .3s}
+.attesa.via{opacity:0}
+
+/* Riccap */
+.storia-box{position:relative;width:min(100%,330px);margin:0 auto}
+.storia{position:relative;aspect-ratio:9/13.5;border-radius:28px;overflow:hidden;background:var(--nero);box-shadow:0 30px 60px -30px rgba(80,50,15,.5)}
+.barre{position:absolute;top:14px;left:16px;right:16px;z-index:3;display:flex;gap:5px;color:var(--nero)}
+.barre span{flex:1;height:4px;border-radius:99px;background:rgba(127,110,90,.35);overflow:hidden}
+.barre i{display:block;height:100%;background:currentColor;transform:scaleX(0);transform-origin:0 50%}
+.barre .fatta i{transform:scaleX(1)}
+.barre .corre i{transform:scaleX(1);transition:transform var(--t,3600ms) linear}
+.storia-box[data-c="1"] .barre{color:var(--crema)}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;padding:46px 22px 24px;opacity:0;transform:scale(.97);transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1)}
+.sc.on{opacity:1;transform:none}
+.sc .occ{font-size:12px;font-weight:500;opacity:.75}
+.sc h3{font-size:clamp(20px,2.2vw,23px);line-height:1.2;margin-top:10px}
+.sc p{margin-top:12px;font-size:14px;line-height:1.6}
+.sc img{width:104px;margin-top:auto;align-self:flex-end;transform:rotate(var(--r,6deg));filter:drop-shadow(0 5px 5px rgba(40,25,10,.3))}
+.sc1{background:var(--arancio);color:var(--nero)}
+.sc2{background:var(--nero);color:var(--crema)}
+.sc3{background:var(--carta);color:var(--nero)}
+.parole{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.parole span{padding:6px 12px;border-radius:99px;border:1.5px solid var(--arancio);font-size:14px;font-weight:500}
+
+/* Mascotte e serie */
+.serie{position:relative;background:var(--carta);border-radius:30px;padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center;box-shadow:0 30px 60px -34px rgba(80,50,15,.4)}
+@media(max-width:520px){.serie{grid-template-columns:minmax(0,1fr)}}
+.masc{position:relative;width:min(100%,270px);aspect-ratio:1780/2020;margin:0 auto}
+.masc img{position:absolute;inset:0;width:100%;height:100%}
+.masc .h{opacity:0;transition:opacity .6s}
+.masc .h.on{opacity:1}
+.fiamma{display:flex;align-items:center;gap:12px}
+.fiamma img{width:42px}
+.fiamma b{display:inline-block;font-size:44px;line-height:1}
+.fiamma span{font-size:14px;font-weight:500;line-height:1.25}
+.traguardo{margin-top:14px;font-weight:600;font-size:16px;line-height:1.35;min-height:2.7em;transition:opacity .3s}
+.traguardo.via{opacity:0}
+.livelli{display:flex;gap:6px;margin-top:16px}
+.livelli i{display:block;height:8px;flex:1;border-radius:99px;background:var(--filo);transition:background-color .3s}
+.livelli i.on{background:var(--arancio)}
+.trio{display:flex;align-items:flex-end;margin-top:28px}
+.trio img{width:clamp(76px,9vw,104px);margin-right:-14px}
+.trio img:nth-child(2){transform:translateY(-6px) rotate(-3deg)}
+.trio span{margin-left:28px;font-weight:500;color:var(--tenue);font-size:13px;line-height:1.35}
+
+/* Chiusura */
+.fine{text-align:center}
+.fine .trio{justify-content:center;margin:0 0 26px}
+.fine .trio img{width:clamp(90px,11vw,130px)}
+.fine .lead{margin-inline:auto}
+.fine .store{margin-top:30px;background:var(--arancio);color:var(--nero)}
+.fine .store svg{color:var(--nero)}
+footer{margin-top:clamp(56px,8vw,96px);padding-top:22px;border-top:1px solid #3A2E22;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 24px;font-size:12px;color:var(--tenue-scuro)}
+.foot-links{display:flex;flex-wrap:wrap;gap:10px 18px}
+.foot-links a{color:var(--crema);text-decoration:none;font-weight:500;transition:color .2s}
+.foot-links a:hover{color:var(--arancio)}
+
+/* Le animazioni in loop girano solo quando si vedono */
+.bob{animation:bob 3.2s ease-in-out infinite;animation-play-state:paused}
+.vivo .bob{animation-play-state:running}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top band">
+  <a class="logo" href="#"><img src="img/icona.png" width="40" height="40" alt="">Crini</a>
+  <nav class="nav" aria-label="Sezioni">
+    <a href="#problema">Perché</a>
+    <a href="#ricrea">Ricrea</a>
+    <a href="#riccap">Riccap</a>
+    <a href="#mascotte">Mascotte</a>
+  </nav>
+</header>
+
+<main>
+<!-- Hero: il ricalcolo, dal vivo -->
+<section class="band hero vivo-osserva" id="ricalcolo">
+  <div class="wrap split">
+    <div>
+      <h1>La tua routine capelli, organizzata intorno ai tuoi impegni.</h1>
+      <p class="lead">Uno wash day può prendersi ore. Crini lo mette nei giorni giusti e ricalcola la settimana quando cambia qualcosa: arrivi a ogni impegno con i capelli al loro meglio, senza rifare lo styling una volta di troppo.</p>
+      <div class="cta">
+        <span class="store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><span><small>In arrivo su</small>App Store</span></span>
+        <a href="#problema">Perché ti serve</a>
+      </div>
+    </div>
+
+    <div class="demo-box">
+      <img class="peek bob" src="img/dopo-nati.png" width="492" height="480" alt="">
+      <img class="stk" src="img/sticker/tessera.svg" alt="" style="--r:-12deg;width:78px;left:-50px;top:44%" data-largo>
+      <div class="demo" id="demo">
+        <div class="demo-top">
+          <span class="evento" id="evento"><span id="evIco"></span><span id="evTxt">Il tuo ritmo</span></span>
+          <span class="stato" id="stato">Il tuo ritmo</span>
+        </div>
+        <div class="settimana" id="settimana">
+          <div class="week" id="week" aria-hidden="true"></div>
+          <div class="sweep" id="sweep"><i></i></div>
+        </div>
+        <div class="chiave" id="chiave"></div>
+        <p class="frase" id="frase"></p>
+        <div class="scelte" id="chips" role="group" aria-label="Scegli un esempio"></div>
+      </div>
+      <p class="esempio">Esempio con shampoo ogni 3 giorni. Ogni settimana è quella che calcola l’app.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Il problema: senza un piano va a finire in due modi; in ogni scheda la stessa settimana, prima e dopo il ricalcolo -->
+<section class="band vivo-osserva" id="problema" style="padding-top:clamp(24px,4vw,48px)">
+  <div class="wrap">
+    <div class="testa">
+      <h2>Senza un piano, va a finire in due modi.</h2>
+      <img src="img/prima-lizy.png" width="498" height="600" alt="La mascotte stressata, sommersa dalle tessere" loading="lazy" decoding="async">
+    </div>
+    <div class="due">
+      <article class="pcard" id="pA">
+        <img class="stk" src="img/sticker/clessidra.svg" alt="" style="--r:10deg;width:66px;right:20px;top:-26px">
+        <h3>Lavaggi troppo vicini</h3>
+        <div class="demo-top"><span class="evento on"><span class="ev-ico"></span><span class="ev-txt"></span></span></div>
+        <div class="settimana"><div class="week" aria-hidden="true"></div><div class="sweep"><i></i></div></div>
+        <div class="chiave"></div>
+        <p class="pfrase"></p>
+        <div class="scelte" role="group" aria-label="Scegli un esempio"></div>
+      </article>
+      <article class="pcard" id="pB">
+        <img class="stk" src="img/sticker/specchio.svg" alt="" style="--r:-9deg;width:62px;right:22px;top:-26px">
+        <h3>Allunghi e improvvisi</h3>
+        <div class="demo-top"><span class="evento on"><span class="ev-ico"></span><span class="ev-txt"></span></span></div>
+        <div class="settimana"><div class="week" aria-hidden="true"></div><div class="sweep"><i></i></div></div>
+        <div class="chiave"></div>
+        <p class="pfrase"></p>
+      </article>
+    </div>
+    <p class="esempio">Le settimane con Crini sono quelle che calcola l’app. In palestra, con lo shampoo dopo ogni allenamento.</p>
+  </div>
+</section>
+
+<!-- La soluzione -->
+<section class="band scuro vivo-osserva" id="adatta">
+  <div class="wrap">
+    <h2>Ti toglie lo stress, non la tua routine.</h2>
+    <p class="lead">Crini parte da quello che fai già e lo sistema intorno alla tua settimana.</p>
+    <div class="tre">
+      <article class="scard">
+        <div class="vis"><div class="vassoio" id="vassoio" aria-hidden="true"></div></div>
+        <h3>La tua routine, davvero tua</h3>
+        <p>Solo i gesti che fai: Shampoo, Refresh, Coda, Piastra e gli altri, con il tuo ritmo o nei tuoi giorni.</p>
+      </article>
+      <article class="scard">
+        <div class="vis">
+          <img src="img/sticker/bilancia.svg" alt="" style="width:86px;margin:0 auto 22px;transform:rotate(-8deg);filter:drop-shadow(0 5px 5px rgba(0,0,0,.35))">
+          <div class="slider" id="slider">
+            <div class="binario" aria-hidden="true"><div class="rail"><div class="mover"><span class="knob"></span></div></div></div>
+            <div class="fermate" role="group" aria-label="Come ricalcolare">
+              <button type="button" id="f0">Il mio ritmo</button>
+              <button type="button" id="f1">Equilibrato</button>
+              <button type="button" id="f2">I miei giorni</button>
+            </div>
+          </div>
+        </div>
+        <h3>Ricalcoli come li vuoi tu</h3>
+        <p>Quando arriva un impegno, scegli cosa tenere fermo: il tuo ritmo o i tuoi giorni. La scelta vale per ogni ricalcolo, e la cambi quando vuoi dal Profilo.</p>
+      </article>
+      <article class="scard">
+        <div class="vis">
+          <div class="oggi" id="oggi" aria-hidden="true">
+            <div class="riga"><span class="lab">Oggi</span><div class="slot"><div class="card" id="oggiCard"><div class="face"></div><div class="face"></div></div></div></div>
+            <div class="bottoni"><span>Lavato oggi</span><span id="rimanda">Rimanda</span></div>
+            <div class="riga domani" id="domani"><span class="lab">Domani</span><div class="slot"><div class="face" id="domaniFace"></div></div></div>
+          </div>
+        </div>
+        <h3>Saltato un giorno? Si riparte da oggi.</h3>
+        <p>Tocchi Rimanda e lo shampoo passa a domani: il piano riparte da lì. Hai lavato fuori programma? Lo segni e la settimana si riadatta.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Ricrea: il metodo perfetto, ogni volta -->
+<section class="band" id="ricrea">
+  <div class="wrap split">
+    <div>
+      <h2>Il tuo metodo perfetto, ogni volta.</h2>
+      <p class="lead">Uno wash day è venuto benissimo? Nel Calendario segni cosa hai fatto: prodotti, quantità, passaggi. Lo salvi come ricetta, e al wash day dopo Ricrea te lo riporta passo per passo. Rifai esattamente il metodo che ha funzionato, senza affidarti alla memoria.</p>
+    </div>
+    <div class="ricrea-vis" id="ricreaVis">
+      <div class="log" id="log">
+        <img class="stk" src="img/sticker/quaderno.svg" alt="" style="--r:11deg;width:62px;right:-12px;top:-22px">
+        <div class="fase" id="faseA">
+          <div class="log-h"><span class="tile-s"></span><span><b>Sabato 14 novembre</b><small>Shampoo</small></span></div>
+          <div class="campo"><small>Com’erano</small><div><span class="chip top">Perfetti</span></div></div>
+          <div class="campo"><small>Prodotti</small><div><span class="chip">Shampoo delicato</span><span class="chip">Balsamo</span><span class="chip">Gel</span><span class="chip">Olio</span></div></div>
+          <span class="btn" id="btnSalva">Salva come ricetta</span>
+        </div>
+        <div class="fase via" id="faseB">
+          <div class="log-h"><span class="tile-s"></span><span><b>Sabato 21 novembre</b><small>Oggi lavi</small></span></div>
+          <div class="ricetta"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6L14.4 8.5L19.8 9.3L15.9 13.1L16.8 18.4L12 15.9L7.2 18.4L8.1 13.1L4.2 9.3L9.6 8.5Z"/></svg><span>La tua ricetta del 14 novembre, venuti Perfetti</span></div>
+          <span class="btn" id="btnRifai">Rifai</span>
+        </div>
+      </div>
+      <div class="mazzo" id="mazzo" aria-label="Le schede di Ricrea, una per passaggio">
+        <span class="cartellino">Esempio</span>
+        <div class="attesa" id="attesa">Le schede della tua ricetta, passo per passo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Riccap -->
+<section class="band" id="riccap" style="padding-top:0">
+  <div class="wrap split giro">
+    <div>
+      <h2>Ogni mese, il tuo Riccap.</h2>
+      <p class="lead">A fine mese legge le tue giornate e le tue note e ti dice cosa ha funzionato, cosa ha rovinato i giorni e cosa provare il mese dopo. Per avere più giornate in cui ti piaci.</p>
+    </div>
+    <div>
+      <div class="storia-box" id="storiaBox" data-c="0">
+        <img class="stk" src="img/sticker/coriandoli.svg" alt="" style="--r:-10deg;width:80px;left:-46px;top:-26px" data-largo>
+        <div class="storia">
+          <div class="barre" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+          <div class="sc sc1 on">
+            <span class="occ">Riccap di novembre</span>
+            <h3>Cosa funziona, cosa provare</h3>
+            <p>I giorni più belli arrivano quando il balsamo resta in posa. Da provare: meno prodotto quando l’aria è umida.</p>
+            <img src="img/sticker/lampadina.svg" alt="" style="--r:8deg" loading="lazy">
+          </div>
+          <div class="sc sc2">
+            <span class="occ">Le tue parole</span>
+            <h3>Nei giorni belli hai scritto</h3>
+            <div class="parole"><span>definiti</span><span>leggeri</span><span>zero crespo</span></div>
+            <img src="img/sticker/quaderno.svg" alt="" style="--r:-7deg" loading="lazy">
+          </div>
+          <div class="sc sc3">
+            <span class="occ">L’esperimento di dicembre</span>
+            <h3>Plopping per 10 minuti</h3>
+            <p>Provalo nei wash day: a fine mese vedi se ha fatto la differenza.</p>
+            <img src="img/sticker/beuta.svg" alt="" style="--r:9deg" loading="lazy">
+          </div>
+        </div>
+      </div>
+      <p class="esempio" style="text-align:center">Esempio di Riccap.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Mascotte e serie -->
+<section class="band" id="mascotte" style="padding-top:0">
+  <div class="wrap split">
+    <div>
+      <h2>Una mascotte che cresce con i tuoi capelli.</h2>
+      <p class="lead">Ogni giornata registrata allunga la serie e fa crescere i capelli della tua mascotte. Nel Salone scegli il suo look: taglio, colori, occhiali e vestiti.</p>
+      <div class="trio">
+        <img src="img/dopo-curi.png" width="492" height="480" alt="" loading="lazy" decoding="async">
+        <img src="img/dopo-lizy.png" width="492" height="480" alt="" loading="lazy" decoding="async">
+        <img src="img/dopo-nati.png" width="492" height="480" alt="" loading="lazy" decoding="async">
+        <span>Tre mascotte,<br>infiniti look</span>
+      </div>
+    </div>
+    <div class="serie" id="serie">
+      <img class="stk" src="img/sticker/germoglio.svg" alt="" style="--r:-10deg;width:70px;left:-10px;top:-26px">
+      <div class="masc" id="masc" aria-hidden="true">
+        <img src="img/mascotte/shadow-regular.svg" alt="" loading="lazy">
+        <img src="img/mascotte/base-hair.svg" alt="" loading="lazy">
+        <img class="h on" src="img/mascotte/wavy-stage-1.svg" alt="" loading="lazy">
+        <img class="h" src="img/mascotte/wavy-stage-2.svg" alt="" loading="lazy">
+        <img class="h" src="img/mascotte/wavy-stage-3.svg" alt="" loading="lazy">
+        <img class="h" src="img/mascotte/wavy-stage-4.svg" alt="" loading="lazy">
+        <img src="img/mascotte/arms.svg" alt="" loading="lazy">
+      </div>
+      <div>
+        <div class="fiamma"><img src="img/flame-green.svg" width="206" height="282" alt=""><b id="giorni">2</b><span>giorni<br>di fila</span></div>
+        <p class="traguardo" id="traguardo">Sono spuntati i primi capelli</p>
+        <div class="livelli" id="livelli" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Chiusura -->
+<section class="band scuro fine" id="scarica">
+  <div class="wrap">
+    <div class="trio">
+      <img src="img/dopo-curi.png" width="492" height="480" alt="" loading="lazy" decoding="async">
+      <img src="img/dopo-lizy.png" width="492" height="480" alt="" loading="lazy" decoding="async">
+      <img src="img/dopo-nati.png" width="492" height="480" alt="" loading="lazy" decoding="async">
+    </div>
+    <h2>La prossima settimana è già organizzata.</h2>
+    <p class="lead">Crini arriva presto su iPhone.</p>
+    <span class="store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><span><small>In arrivo su</small>App Store</span></span>
+    <footer><span>© 2026 Crini · La tua routine capelli, nei giorni giusti.</span><nav class="foot-links" aria-label="Informazioni legali"><a href="privacy/index.html">Privacy</a><a href="termini/index.html">Termini ed EULA</a><a href="supporto/index.html">Supporto</a></nav></footer>
+  </div>
+</section>
+
+<script>
+{
+const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STOP = Symbol('stop');
+const $ = (s) => document.querySelector(s);
+
+// Le icone delle tessere, le stesse dell'app (src/components/icons/IconeTessere.tsx, viewBox 24).
+const I = {
+  S: '<circle cx="9" cy="14.6" r="5.4"/><circle cx="17.8" cy="7" r="3.4"/><circle cx="19" cy="17.6" r="2.1"/><path d="M6.1 13.82A3 3 0 0 1 8.22 11.7"/>',
+  R: '<path d="M9.4 4.4C9.4 4.4 3.9 11.89 3.9 15.3A5.5 5.5 0 0 0 14.9 15.3C14.9 11.89 9.4 4.4 9.4 4.4Z"/><path d="M16.19 17.16A4.7 4.7 0 0 0 20.3 12.5C20.3 9.59 15.6 3.2 15.6 3.2C15.6 3.2 14.28 4.99 13.04 7.11"/>',
+  C: '<path d="M8.6 8.4C8.4 5.8 9.9 4.2 12 4.2C14.1 4.2 15.6 5.8 15.4 8.4"/><path d="M7.5 19.8C6.9 19.1 6.45 18.27 6 17.2C3.9 12.2 7 8.2 12 8.2C17 8.2 20.1 12.2 18 17.2C17.55 18.27 17.1 19.1 16.5 19.8"/><path d="M6 17.2C6.6 15.8 7.6 15 9.2 14.3C10.6 13.8 11.8 13.4 12.4 12.8C13 13.4 14.2 13.8 15.6 14.3C16.8 14.9 17.6 15.8 18 17.2"/><path d="M12 8.2C14.4 9.4 10.6 11.4 12.4 12.8"/>',
+  P: '<path d="M12.17 3.71L20.27 17.74A1.85 1.85 0 0 1 19.97 19.97A1.85 1.85 0 0 1 17.74 20.27L3.71 12.17A1.85 1.85 0 0 1 3.04 9.64A1.85 1.85 0 0 1 5.56 8.96L16.26 16.26L8.96 5.56A1.85 1.85 0 0 1 9.64 3.04A1.85 1.85 0 0 1 12.17 3.71Z"/><path d="M19.97 19.97L20.96 20.96"/>',
+  D: '<rect x="5.8" y="9.2" width="8.4" height="11.2" rx="2.8"/><path d="M8 9.2V6.6A1.2 1.2 0 0 1 9.2 5.4H10.8A1.2 1.2 0 0 1 12 6.6V9.2"/><g fill="currentColor" stroke="none"><circle cx="19.75" cy="4.4" r="1.1"/><circle cx="16.75" cy="6.4" r="1.25"/><circle cx="19.15" cy="9.2" r="1"/></g>',
+  L: '<circle cx="12" cy="12" r="3.8"/><path d="M18.8 12H21.3M16.81 16.81L18.58 18.58M12 18.8V21.3M7.19 16.81L5.42 18.58M5.2 12H2.7M7.19 7.19L5.42 5.42M12 5.2V2.7M16.81 7.19L18.58 5.42"/>',
+  star: '<path d="M12 3.6L14.4 8.5L19.8 9.3L15.9 13.1L16.8 18.4L12 15.9L7.2 18.4L8.1 13.1L4.2 9.3L9.6 8.5Z" fill="currentColor"/>',
+  gym: '<rect x="6.1" y="6.8" width="2.8" height="10.4" rx="1.4"/><rect x="15.1" y="6.8" width="2.8" height="10.4" rx="1.4"/><path d="M3.4 9.6V14.4M20.6 9.6V14.4M8.9 12H15.1"/>',
+  check: '<path d="M5 12.5L9.8 17.2L19 7.4"/>',
+  zig: '<path d="M3 12l3-4 3 8 3-8 3 8 3-8 3 4"/>',
+};
+// Nome, colore forte e tinta chiara: CATEGORY_PALETTE dell'app.
+const T = {
+  S: ['Shampoo', '#2784D5', '#CCE8FF'],
+  R: ['Refresh', '#2EA166', '#CBEFD7'],
+  C: ['Coda', '#A55FB9', '#F4DAFC'],
+  P: ['Piastra', '#D16022', '#FFDBC5'],
+  D: ['Sh. secco', '#CC9C2A', '#FAE5BC'],
+  L: ['Libero', '#00A6B8', '#C2F2F9'],
+};
+const svg = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+const tile = (k) => `<span class="tile" style="--s:${T[k][1]};--l:${T[k][2]}">${svg(k)}</span>`;
+const face = (k) => `${tile(k)}<span class="nm">${T[k][0]}</span>`;
+const chiave = (ks) => ks.map((k) => `<span>${tile(k)}${T[k][0]}</span>`).join('');
+const GIORNI = ['L', 'M', 'M', 'G', 'V', 'S', 'D'];
+const pop = (el, s = 1.3) => { if (!fermo) el.animate([{ transform: `scale(${s})` }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.3,1.5,.5,1)' }); };
+const appari = (el) => { if (!fermo) el.animate([{ opacity: 0, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'ease-out' }); };
+
+// Un'animazione in loop che gira solo quando si vede, e si ferma se ne parte un'altra.
+function anima(el, corpo) {
+  let giro = 0;
+  let visto = false;
+  const attese = [];
+  const sveglia = () => { if (visto && !document.hidden) attese.splice(0).forEach((r) => r()); };
+  const osservatore = new IntersectionObserver(([e]) => { visto = e.isIntersecting; sveglia(); }, { threshold: 0.2 });
+  osservatore.observe(el);
+  document.addEventListener('visibilitychange', sveglia);
+  return (arg) => {
+    const mio = ++giro;
+    const aspetta = async (ms) => {
+      if (!fermo && ms) await new Promise((r) => setTimeout(r, ms));
+      if (!visto || document.hidden) await new Promise((r) => attese.push(r));
+      if (mio !== giro) throw STOP;
+    };
+    corpo(aspetta, arg).catch((e) => { if (e !== STOP) console.error(e); });
+  };
+}
+
+// Le animazioni CSS in loop girano solo dentro lo schermo.
+const vivi = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('vivo', e.isIntersecting)), { threshold: 0.1 });
+document.querySelectorAll('.vivo-osserva').forEach((el) => vivi.observe(el));
+
+// ── Una settimana di tessere che si girano, come nel Calendario ──
+function striscia(el, base) {
+  el.innerHTML = GIORNI.map((g) => `<div class="day"><span class="dl">${g}</span><div class="slot"><div class="card"><div class="face"></div><div class="face"></div></div><span class="sign"></span></div><span class="note"></span></div>`).join('');
+  const w = { el, base, cur: [], slots: [...el.querySelectorAll('.slot')], cards: [...el.querySelectorAll('.card')], signs: [...el.querySelectorAll('.sign')], notes: [...el.querySelectorAll('.note')] };
+  azzera(w);
+  return w;
+}
+// Torna alla settimana del ritmo, senza animare il ritorno.
+function azzera(w) {
+  const tutti = [...w.cards, ...w.signs, ...w.notes];
+  tutti.forEach((x) => x.classList.add('snap'));
+  w.cards.forEach((c, d) => { c.classList.remove('r'); c.children[0].innerHTML = face(w.base[d]); w.cur[d] = w.base[d]; });
+  w.slots.forEach((x) => x.classList.remove('tira'));
+  w.signs.forEach((x) => x.classList.remove('on'));
+  w.notes.forEach((x) => { x.className = 'note snap'; });
+  void w.el.offsetWidth;
+  tutti.forEach((x) => x.classList.remove('snap'));
+}
+function gira(w, d, k, ritardo) {
+  const c = w.cards[d];
+  const nascosta = c.classList.contains('r') ? c.children[0] : c.children[1];
+  nascosta.innerHTML = face(k);
+  c.style.setProperty('--d', `${ritardo}ms`);
+  c.classList.toggle('r');
+  w.cur[d] = k;
+}
+// Gira, una dopo l'altra, le tessere che cambiano; dice quante.
+function rifai(w, dopo, da = 160, passo = 95) {
+  let n = 0;
+  for (let d = 0; d < 7; d += 1) if (w.cur[d] !== dopo[d]) gira(w, d, dopo[d], da + passo * n++);
+  return n;
+}
+const segna = (w, d, k) => { w.signs[d].innerHTML = svg(k); w.signs[d].classList.add('on'); };
+const nota = (w, d, t, buona = false) => { const x = w.notes[d]; x.textContent = t; x.classList.add('on'); x.classList.toggle('good', buona); };
+
+// ── Hero: le settimane vere del motore (src/components/paywall/sceneRicalcolo.ts, provate da test:scene-paywall) ──
+const BASE = 'SRRSRRR';
+const SC = [
+  { chip: 'Matrimonio', ev: 'Matrimonio domenica', dopo: 'RSRRRSR', segni: [[6, 'star']], note: [[6, '4° giorno', 'freschi']],
+    frase: 'Matrimonio domenica: il piano si rifà da lunedì, e domenica sono freschi.' },
+  { chip: 'Colloquio e cena', ev: 'Colloquio mercoledì, cena sabato', dopo: 'RSRRSRR', segni: [[2, 'star'], [5, 'star']],
+    note: [[2, '3° giorno', 'freschi'], [5, '3° giorno', 'freschi']],
+    frase: 'Colloquio mercoledì e cena sabato: due shampoo spostati, due giorni freschi.' },
+  { chip: 'Lavato prima', ev: 'Hai lavato martedì', dopo: 'SSRRSRR', segni: [[1, 'check']], causa: [1], note: [[3, 'troppo presto', '']],
+    frase: 'Hai lavato martedì: lo shampoo di giovedì slitta a venerdì, mai troppo vicini.' },
+  { chip: 'Palestra e cena', ev: 'Palestra mercoledì, cena sabato', dopo: 'SRSRSRR', segni: [[2, 'gym'], [5, 'star']],
+    note: [[2, 'sudati', 'freschi'], [5, '3° giorno', 'freschi']],
+    frase: 'Palestra mercoledì, cena sabato: shampoo dopo l’allenamento e di nuovo venerdì.' },
+];
+
+const hero = striscia($('#week'), BASE);
+$('#chiave').innerHTML = chiave(['S', 'R']);
+const chips = $('#chips');
+chips.innerHTML = SC.map((s, i) => `<button type="button" id="scena${i}" aria-pressed="false">${s.chip}</button>`).join('');
+const bottoni = [...chips.children];
+const evento = $('#evento');
+const stato = $('#stato');
+const frase = $('#frase');
+const sett = $('#settimana');
+const sweep = $('#sweep');
+
+async function scena(i, aspetta) {
+  const sc = SC[i];
+  bottoni.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+  frase.classList.remove('on');
+  evento.classList.remove('on');
+  sett.classList.add('fade');
+  await aspetta(240);
+  azzera(hero);
+  sweep.classList.remove('go');
+  $('#evIco').innerHTML = svg(sc.segni[0][1]);
+  $('#evTxt').textContent = sc.ev;
+  stato.textContent = 'Il tuo ritmo';
+  stato.classList.remove('va');
+  sett.classList.remove('fade');
+  evento.classList.add('on');
+  await aspetta(550);
+  for (const [d, k] of sc.segni) {
+    segna(hero, d, k);
+    if (sc.causa && sc.causa.includes(d)) gira(hero, d, sc.dopo[d], 120);
+    await aspetta(280);
+  }
+  await aspetta(450);
+  for (const [d, t] of sc.note) nota(hero, d, t);
+  await aspetta(1500);
+  stato.textContent = 'Ricalcolo…';
+  stato.classList.add('va');
+  sweep.classList.add('go');
+  const n = rifai(hero, sc.dopo);
+  await aspetta(820 + 95 * n);
+  for (const [d, , q] of sc.note) { if (q) nota(hero, d, q, true); else hero.notes[d].classList.remove('on'); }
+  stato.textContent = 'Piano aggiornato';
+  frase.textContent = sc.frase;
+  frase.classList.add('on');
+}
+
+const demo = anima($('#demo'), async (aspetta, i = 0) => {
+  for (;;) {
+    await scena(i, aspetta);
+    if (fermo) return;
+    await aspetta(3800);
+    i = (i + 1) % SC.length;
+  }
+});
+bottoni.forEach((b, i) => b.addEventListener('click', () => demo(i)));
+demo(0);
+
+// ── Il problema: la settimana del ritmo, quello che succede senza un piano, e il ricalcolo di Crini ──
+// «Senza un piano» è quello che si fa improvvisando; «Con Crini» è la settimana del motore (composeWeekPlan) con lo
+// stesso Ritmo e lo stesso impegno, ultimo lavaggio il venerdì prima:
+//  - Ritmo S R R S R R R, festa sabato con lo shampoo il giorno prima: S R R R S R R;
+//  - stesso Ritmo, palestra martedì con lo shampoo dopo ogni allenamento: R S R R S R R;
+//  - Ritmo S R R C S R C (la Coda è lo slickback), impegno sabato con lo shampoo quel giorno: C S R R C S R.
+const PROBLEMI = {
+  pA: [
+    { chip: 'Festa', ev: 'Festa sabato', base: 'SRRSRRR', segno: [5, 'star'], chiave: ['S', 'R'],
+      inizio: 'Shampoo lunedì e giovedì, ogni 3 giorni. Sabato c’è una festa.',
+      senza: 'SRRSSRR', noteSenza: [[4, 'di nuovo']],
+      fraseSenza: 'Giovedì lavi come sempre. Poi pensi alla festa e rilavi venerdì: lavaggio, asciugatura e styling, due volte in due giorni.',
+      con: 'SRRRSRR', noteCon: [[5, 'freschi']],
+      fraseCon: 'Sa della festa da lunedì e sposta lo shampoo di giovedì a venerdì. Un wash day solo, e sabato i capelli sono freschi.' },
+    { chip: 'Palestra', ev: 'Palestra martedì', base: 'SRRSRRR', segno: [1, 'gym'], chiave: ['S', 'R'],
+      inizio: 'Shampoo lunedì e giovedì. Martedì vai in palestra, e dopo l’allenamento lavi sempre.',
+      senza: 'SSRSRRR', noteSenza: [[1, 'di nuovo']],
+      fraseSenza: 'Lunedì lavi, martedì sudi in palestra e rilavi: due wash day di fila, e lo styling di lunedì dura un giorno.',
+      con: 'RSRRSRR', noteCon: [[1, 'lavi qui']],
+      fraseCon: 'Sa della palestra e sposta lo shampoo di lunedì a dopo l’allenamento. Il ritmo riparte da lì: il prossimo è venerdì.' },
+  ],
+  pB: [
+    { ev: 'Impegno sabato', base: 'SRRCSRC', segno: [5, 'star'], chiave: ['S', 'R', 'C'],
+      inizio: 'Shampoo lunedì e venerdì; in mezzo Refresh, Refresh e Coda. Sabato hai un impegno e vuoi lavare proprio quel giorno.',
+      senza: 'SRRCCSR', tira: 4, noteSenza: [[4, '5° giorno']],
+      fraseSenza: 'Venerdì toccherebbe lo shampoo, ma vuoi lavare sabato. Così tiri un’altra coda, al 5° giorno: la tensione stressa i capelli.',
+      con: 'CSRRCSR', noteCon: [[4, '4° giorno']],
+      fraseCon: 'Lo sa da lunedì e sposta tutto di un giorno: shampoo martedì e sabato. Lavi il giorno dell’impegno senza mai passare il 4° giorno.' },
+  ],
+};
+
+for (const [id, scene] of Object.entries(PROBLEMI)) {
+  const box = $(`#${id}`);
+  const q = (s) => box.querySelector(s);
+  const w = striscia(q('.week'), scene[0].base);
+  const sw = q('.sweep');
+  const testo = q('.pfrase');
+  const ev = q('.evento');
+  const scelte = q('.scelte');
+  const tasti = [];
+  if (scelte) {
+    scelte.innerHTML = scene.map((s, i) => `<button type="button" aria-pressed="false">${s.chip}</button>`).join('');
+    tasti.push(...scelte.children);
+  }
+  const dici = (titolo, t, con = false) => { testo.innerHTML = `<b${con ? ' class="con"' : ''}>${titolo}</b>${t}`; appari(testo); };
+
+  const giro = anima(box, async (aspetta, i = 0) => {
+    if (id === 'pB') await aspetta(1200);
+    for (;;) {
+      const sc = scene[i];
+      tasti.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+      w.base = sc.base;
+      azzera(w);
+      sw.classList.remove('go');
+      q('.ev-ico').innerHTML = svg(sc.segno[1]);
+      q('.ev-txt').textContent = sc.ev;
+      appari(ev);
+      q('.chiave').innerHTML = chiave(sc.chiave);
+      dici('Il tuo ritmo', sc.inizio);
+      await aspetta(900);
+      segna(w, ...sc.segno);
+      await aspetta(2600);
+      // Senza un piano: quello che fai improvvisando.
+      dici('Senza un piano', sc.fraseSenza);
+      const n = rifai(w, sc.senza, 120, 180);
+      await aspetta(700 + 180 * n);
+      if (sc.tira != null) { w.slots[sc.tira].classList.add('tira'); segna(w, sc.tira, 'zig'); }
+      for (const [d, t] of sc.noteSenza) nota(w, d, t);
+      await aspetta(4600);
+      // Con Crini: la settimana del motore.
+      sw.classList.add('go');
+      w.notes.forEach((x) => x.classList.remove('on', 'good'));
+      if (sc.tira != null) { w.slots[sc.tira].classList.remove('tira'); w.signs[sc.tira].classList.remove('on'); }
+      const m = rifai(w, sc.con);
+      await aspetta(820 + 95 * m);
+      for (const [d, t] of sc.noteCon) nota(w, d, t, true);
+      dici('Con Crini', sc.fraseCon, true);
+      if (fermo) return;
+      await aspetta(5600);
+      i = (i + 1) % scene.length;
+    }
+  });
+  tasti.forEach((b, i) => b.addEventListener('click', () => giro(i)));
+  giro(0);
+}
+
+// ── Le tessere della routine ──
+$('#vassoio').innerHTML = ['S', 'R', 'C', 'P', 'D', 'L'].map((k, i) => `<div style="--i:${i}">${face(k)}</div>`).join('');
+
+// ── Il mio ritmo · Equilibrato · I miei giorni ──
+const slider = $('#slider');
+const fermate = [...slider.querySelectorAll('.fermate button')];
+const metti = (p) => { slider.style.setProperty('--p', p); fermate.forEach((b, i) => b.setAttribute('aria-pressed', String(i === p))); };
+const scorri = anima(slider, async (aspetta, p = 0) => {
+  metti(p);
+  if (fermo) return;
+  let verso = p === 2 ? -1 : 1;
+  for (;;) {
+    await aspetta(2300);
+    p += verso;
+    if (p === 0 || p === 2) verso = -verso;
+    metti(p);
+  }
+});
+fermate.forEach((b, i) => b.addEventListener('click', () => scorri(i)));
+scorri(0);
+
+// ── Rimanda: lo shampoo passa a domani (REGOLE §6.8; oggi diventa Refresh) ──
+const oggiCard = $('#oggiCard');
+const rimanda = $('#rimanda');
+const domani = $('#domani');
+$('#domaniFace').innerHTML = `${tile('S')}<span class="nm">Shampoo<small>il piano riparte da qui</small></span>`;
+anima($('#oggi'), async (aspetta) => {
+  for (;;) {
+    oggiCard.classList.add('snap');
+    oggiCard.classList.remove('r');
+    oggiCard.children[0].innerHTML = face('S');
+    void oggiCard.offsetWidth;
+    oggiCard.classList.remove('snap');
+    rimanda.classList.remove('premuto');
+    domani.classList.remove('on');
+    await aspetta(1500);
+    rimanda.classList.add('premuto');
+    pop(rimanda, 0.92);
+    await aspetta(350);
+    oggiCard.children[1].innerHTML = face('R');
+    oggiCard.classList.add('r');
+    await aspetta(500);
+    domani.classList.add('on');
+    if (fermo) return;
+    await aspetta(3600);
+  }
+})();
+
+// ── Ricrea: salvi la giornata perfetta, la rifai uguale ──
+document.querySelectorAll('.tile-s').forEach((el) => { el.outerHTML = tile('S'); });
+const PASSI = [
+  ['Lavaggio', 'Shampoo delicato, quanto una noce. Una passata sola.'],
+  ['Balsamo', 'Quanto un mandarino, in posa 5 minuti.'],
+  ['Styling', 'Gel quanto una noce, sui capelli bagnati.'],
+  ['Asciugatura', 'Diffusore, calore basso.'],
+  ['Finish', 'Scrunch con una goccia d’olio.'],
+];
+const mazzo = $('#mazzo');
+mazzo.insertAdjacentHTML('beforeend', PASSI.map(([t, p], i) => `<div class="step"><div><span class="k">Passo ${i + 1} di ${PASSI.length}</span><h4>${t}</h4><p>${p}</p></div><div class="punti">${PASSI.map((_, j) => `<i${j <= i ? ' class="on"' : ''}></i>`).join('')}</div></div>`).join('')
+  + `<div class="step finale"><div><span class="k">Ricetta del 14 novembre</span><h4>Fatto</h4><p>Lo stesso metodo che ti era venuto perfetto, senza saltare niente.</p></div><div class="punti">${PASSI.map(() => '<i></i>').join('')}</div></div>`);
+const passi = [...mazzo.querySelectorAll('.step')];
+const attesa = $('#attesa');
+const faseA = $('#faseA');
+const faseB = $('#faseB');
+const btnSalva = $('#btnSalva');
+const btnRifai = $('#btnRifai');
+const SPUNTA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5L9.8 17.2L19 7.4"/></svg>';
+anima($('#ricreaVis'), async (aspetta) => {
+  for (;;) {
+    passi.forEach((s) => s.classList.remove('on', 'via'));
+    attesa.classList.remove('via');
+    faseA.classList.remove('via');
+    faseB.classList.add('via');
+    btnSalva.classList.remove('fatto');
+    btnSalva.textContent = 'Salva come ricetta';
+    await aspetta(1400);
+    pop(btnSalva, 0.95);
+    btnSalva.classList.add('fatto');
+    btnSalva.innerHTML = `${SPUNTA}Ricetta salvata`;
+    await aspetta(1500);
+    faseA.classList.add('via');
+    faseB.classList.remove('via');
+    await aspetta(1300);
+    pop(btnRifai, 0.94);
+    await aspetta(250);
+    attesa.classList.add('via');
+    for (let i = 0; i < passi.length; i += 1) {
+      if (i) passi[i - 1].classList.add('via');
+      passi[i].classList.add('on');
+      if (fermo) break;
+      await aspetta(i === passi.length - 1 ? 3200 : 1800);
+    }
+    if (fermo) return;
+  }
+})();
+
+// ── Riccap: le carte come storie ──
+const storiaBox = $('#storiaBox');
+const carte = [...storiaBox.querySelectorAll('.sc')];
+const barre = [...storiaBox.querySelectorAll('.barre span')];
+const DURATA = 3600;
+anima(storiaBox, async (aspetta) => {
+  for (;;) {
+    barre.forEach((b) => b.classList.add('snap'));
+    barre.forEach((b) => b.classList.remove('fatta', 'corre'));
+    void storiaBox.offsetWidth;
+    barre.forEach((b) => b.classList.remove('snap'));
+    for (let i = 0; i < carte.length; i += 1) {
+      carte.forEach((c, j) => c.classList.toggle('on', j === i));
+      storiaBox.dataset.c = String(i);
+      barre.forEach((b, j) => { b.classList.toggle('fatta', j < i); b.classList.toggle('corre', j === i); });
+      barre[i].style.setProperty('--t', `${DURATA}ms`);
+      if (fermo) return;
+      await aspetta(DURATA);
+    }
+  }
+})();
+
+// ── La serie: i capelli crescono a 2, 7, 12 e 17 giorni (src/lib/streaks.ts) ──
+const FASI = [
+  [2, 'Sono spuntati i primi capelli'],
+  [7, 'I capelli si allungano'],
+  [12, 'I capelli sono sempre più lunghi'],
+  [17, 'La chioma è completa'],
+];
+const chiome = [...document.querySelectorAll('#masc .h')];
+const livelli = [...document.querySelectorAll('#livelli i')];
+const giorni = $('#giorni');
+const traguardo = $('#traguardo');
+const masc = $('#masc');
+anima($('#serie'), async (aspetta) => {
+  for (;;) {
+    for (let f = 0; f < FASI.length; f += 1) {
+      traguardo.classList.add('via');
+      await aspetta(f ? 300 : 0);
+      chiome.forEach((h, j) => h.classList.toggle('on', j === f));
+      livelli.forEach((l, j) => l.classList.toggle('on', j <= f));
+      giorni.textContent = String(FASI[f][0]);
+      traguardo.textContent = FASI[f][1];
+      traguardo.classList.remove('via');
+      if (f) { pop(giorni, 1.3); pop(masc, 1.04); }
+      if (fermo) return;
+      await aspetta(2300);
+    }
+    await aspetta(1400);
+  }
+})();
+
+// Gli sticker che escono dal bordo si tolgono dove non c'è spazio ai lati.
+const stretto = matchMedia('(max-width: 900px)');
+const largo = () => document.querySelectorAll('[data-largo]').forEach((el) => { el.style.display = stretto.matches ? 'none' : ''; });
+stretto.addEventListener('change', largo);
+largo();
+}
+</script>
+</body>
+</html>
