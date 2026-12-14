@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy Policy — Crini</title>
+<meta name="description" content="Privacy Policy for the Crini iOS app and crini.app website under the EU General Data Protection Regulation (GDPR, Reg. EU 2016/679) and the Italian Privacy Code.">
+<meta name="theme-color" content="#F6EDDD">
+<link rel="alternate" hreflang="it" href="https://crini.app/privacy/">
+<link rel="alternate" hreflang="en" href="https://crini.app/en/privacy/">
+<link rel="icon" href="../../img/icona.png">
+<link rel="preload" href="../../font/Unbounded-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../font/Unbounded-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Unbounded;src:url(../../font/Unbounded-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Unbounded;src:url(../../font/Unbounded-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:Unbounded;src:url(../../font/Unbounded-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+
+:root{
+  color-scheme:light;
+  --crema:#F6EDDD;
+  --carta:#FFF9F0;
+  --nero:#17110B;
+  --nero2:#241B13;
+  --tenue:#5F5446;
+  --tenue-scuro:#BBAE9B;
+  --arancio:#FF6A13;
+  --verde:#2E7D4F;
+  --filo:#E7DAC5;
+  --f-head:Unbounded,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-body:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--crema);color:var(--nero);font:400 16px/1.7 var(--f-body);-webkit-font-smoothing:antialiased}
+a{color:var(--nero);text-decoration-color:var(--arancio);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:#9E3B00}
+:focus-visible{outline:3px solid var(--arancio);outline-offset:3px;border-radius:10px}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:960px;margin:0 auto;padding:20px max(5vw,16px) 10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 20px/1 var(--f-head);letter-spacing:-.02em}
+.logo img{width:38px;height:38px;border-radius:10px;display:block}
+.nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.nav>a{text-decoration:none;font:500 13px/1 var(--f-head);padding:10px 13px;border-radius:99px;transition:background-color .2s}
+.nav>a:hover,.nav>a[aria-current="page"]{background:rgba(23,17,11,.08);color:var(--nero)}
+.lang{display:inline-flex;align-items:center;gap:2px;margin-left:6px;padding:3px;border:1px solid var(--filo);border-radius:99px;background:var(--carta)}
+.lang a,.lang span{text-decoration:none;font:600 11.5px/1 var(--f-head);padding:6px 9px;border-radius:99px;letter-spacing:.03em;transition:background-color .2s,color .2s}
+.lang a{color:var(--tenue)}
+.lang a:hover{background:rgba(23,17,11,.08);color:var(--nero)}
+.lang span[aria-current="true"]{background:var(--nero);color:var(--crema)}
+
+main{max-width:960px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) clamp(56px,8vw,96px)}
+.hero-doc{margin-bottom:28px}
+.occhiello{display:inline-block;font:500 12px/1.2 var(--f-head);letter-spacing:.04em;text-transform:uppercase;color:var(--tenue);margin-bottom:10px}
+h1{font:600 clamp(26px,4vw,40px)/1.12 var(--f-head);letter-spacing:-.025em;margin:0}
+.meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--tenue)}
+.lead{margin-top:16px;font-size:17px;color:var(--tenue);max-width:65ch}
+
+.sintesi{background:var(--carta);border:1.5px solid var(--filo);border-radius:24px;padding:clamp(20px,3vw,28px);margin:28px 0 32px;box-shadow:0 20px 45px -34px rgba(80,50,15,.35)}
+.sintesi h2{font:600 16px/1.3 var(--f-head);margin:0 0 14px;letter-spacing:-.015em}
+.pillole{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.pillola{background:var(--crema);border-radius:16px;padding:14px 16px;font-size:14.5px;line-height:1.5}
+.pillola strong{display:block;font:600 13.5px/1.3 var(--f-head);margin-bottom:4px;color:var(--nero)}
+
+.indice{background:rgba(255,249,240,.65);border:1px solid var(--filo);border-radius:20px;padding:18px 22px;margin-bottom:32px}
+.indice strong{display:block;font:600 13px/1.3 var(--f-head);text-transform:uppercase;letter-spacing:.04em;color:var(--tenue);margin-bottom:10px}
+.indice ol{margin:0;padding-left:20px;columns:2;column-gap:28px;font-size:14.5px}
+.indice li{margin-bottom:6px;break-inside:avoid}
+@media(max-width:680px){.indice ol{columns:1}}
+
+.doc{background:var(--carta);border-radius:28px;padding:clamp(22px,3.6vw,44px);box-shadow:0 28px 56px -36px rgba(80,50,15,.32)}
+.doc section{padding-top:28px;margin-top:28px;border-top:1px solid var(--filo)}
+.doc section:first-child{padding-top:0;margin-top:0;border-top:0}
+.doc h2{font:600 clamp(18px,2.2vw,22px)/1.25 var(--f-head);letter-spacing:-.02em;margin:0 0 12px}
+.doc h3{font:600 15.5px/1.35 var(--f-head);letter-spacing:-.01em;margin:20px 0 8px}
+.doc p{margin:0 0 12px}
+.doc p:last-child{margin-bottom:0}
+.doc ul{margin:8px 0 14px;padding-left:20px}
+.doc li{margin-bottom:7px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--crema);padding:1px 6px;border-radius:6px}
+
+.callout{background:var(--crema);border-left:4px solid var(--arancio);border-radius:0 16px 16px 0;padding:14px 18px;margin:16px 0;font-size:15px}
+.callout.verde{border-left-color:var(--verde)}
+
+.tab-wrap{overflow-x:auto;margin:14px 0 16px;border:1px solid var(--filo);border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.5;background:var(--carta)}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--filo)}
+tr:last-child td{border-bottom:0}
+th{font:600 12.5px/1.3 var(--f-head);background:var(--crema);color:var(--nero);white-space:nowrap}
+
+footer{background:var(--nero);color:var(--crema);padding:34px max(5vw,16px)}
+.foot-in{max-width:960px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px 24px;font-size:13px;color:var(--tenue-scuro)}
+.foot-links{display:flex;flex-wrap:wrap;gap:10px 18px}
+.foot-links a{color:var(--crema);text-decoration:none;font:500 12.5px/1 var(--f-head)}
+.foot-links a:hover{color:var(--arancio)}
+
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="../../index.html"><img src="../../img/icona.png" width="38" height="38" alt="">Crini</a>
+  <nav class="nav" aria-label="Legal documents">
+    <a href="../../index.html">Home</a>
+    <a href="index.html" aria-current="page">Privacy</a>
+    <a href="../termini/index.html">Terms &amp; EULA</a>
+    <a href="../supporto/index.html">Support</a>
+    <span class="lang" aria-label="Language"><a href="../../privacy/index.html" hreflang="it" lang="it">IT</a><span aria-current="true">EN</span></span>
+  </nav>
+</header>
+
+<main>
+  <header class="hero-doc">
+    <span class="occhiello">Legal documents · GDPR</span>
+    <h1>Privacy Policy</h1>
+    <div class="meta">
+      <span><strong>Last updated:</strong> December 14, 2026</span>
+      <span><strong>Version:</strong> 1.0</span>
+      <span><strong>Scope:</strong> Crini iOS app (<code>com.crini.app</code>) and <code>crini.app</code> website</span>
+    </div>
+    <p class="lead">We explain clearly and transparently what data Crini collects, where it is stored, which providers receive it, and how you can control or delete it at any time.</p>
+  </header>
+
+  <aside class="sintesi" aria-label="At a glance">
+    <h2>At a glance: the key points</h2>
+    <div class="pillole">
+      <div class="pillola">
+        <strong>Photos stay on your phone only</strong>
+        Your hair and product photos stay exclusively on your device (and, if you choose, in the “Crini” album in Apple Photos). Never on our servers and never sent to AI.
+      </div>
+      <div class="pillola">
+        <strong>Zero ad tracking</strong>
+        No ads, no data selling, no cross-app profiling SDKs, and zero cookies on <code>crini.app</code>.
+      </div>
+      <div class="pillola">
+        <strong>AI only with your consent</strong>
+        The monthly AI reading (Riccap) is off by default: it only turns on with your explicit consent and can be turned off anytime in Settings.
+      </div>
+      <div class="pillola">
+        <strong>In-app account deletion</strong>
+        You can permanently delete your account and all server-side data directly inside the app, even before subscribing.
+      </div>
+    </div>
+  </aside>
+
+  <nav class="indice" aria-label="Table of contents">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#controller">Data controller and contact details</a></li>
+      <li><a href="#app-data">What data we collect in the Crini app</a></li>
+      <li><a href="#photos">Hair and product photos (device-only)</a></li>
+      <li><a href="#weather">Approximate location and Hair Weather</a></li>
+      <li><a href="#barcode">Barcode scanning and Open Beauty Facts</a></li>
+      <li><a href="#ai">Monthly AI analysis (Riccap AI)</a></li>
+      <li><a href="#subscriptions">Crini Pro subscription and payments</a></li>
+      <li><a href="#notifications">Local notifications, Widgets, Live Activity &amp; updates</a></li>
+      <li><a href="#website">crini.app website and zero cookies</a></li>
+      <li><a href="#legal-bases">Purposes and legal bases for processing</a></li>
+      <li><a href="#recipients">Third-party providers and international transfers</a></li>
+      <li><a href="#retention">Data retention and account deletion</a></li>
+      <li><a href="#security">Security measures</a></li>
+      <li><a href="#minors">Minimum age and protection of minors</a></li>
+      <li><a href="#rights">Your rights under the GDPR</a></li>
+      <li><a href="#changes">Changes to this policy</a></li>
+    </ol>
+  </nav>
+
+  <article class="doc">
+    <section id="controller">
+      <h2>1. Data controller and contact details</h2>
+      <p>The Data Controller responsible for personal data collected through the <strong>Crini</strong> iOS application (bundle identifier <code>com.crini.app</code>) and the website <strong>https://crini.app</strong> is:</p>
+      <ul>
+        <li><strong>Data Controller:</strong> Daniele Colautti — Crini (Italy)</li>
+        <li><strong>Email for privacy and GDPR requests:</strong> <a href="mailto:privacy@crini.app">privacy@crini.app</a></li>
+        <li><strong>Email for general support and assistance:</strong> <a href="mailto:support@crini.app">support@crini.app</a></li>
+      </ul>
+      <p>This Privacy Policy is provided pursuant to Articles 13 and 14 of Regulation (EU) 2016/679 (“GDPR”) and Italian Legislative Decree No. 196/2003 (Italian Personal Data Protection Code, as amended by Legislative Decree No. 101/2018).</p>
+    </section>
+
+    <section id="app-data">
+      <h2>2. What data we collect in the Crini app</h2>
+      <p>Crini collects only the data strictly needed to create your account, calculate and recalculate your hair care plan, save your calendar/diary, and sync your subscription.</p>
+
+      <h3>2.1 Account and authentication data</h3>
+      <ul>
+        <li><strong>Display name</strong> (entered by you or provided by Apple/Google when signing up).</li>
+        <li><strong>Email address</strong> (including any private relay address generated by Apple’s “Hide My Email”).</li>
+        <li><strong>Unique account identifier</strong> (UUID) and sign-in method used (Email and password, Sign in with Apple, Sign in with Google).</li>
+        <li>If you register with email and password, your password is stored solely in cryptographic hashed form by the authentication service and can never be read in plain text by the Data Controller.</li>
+      </ul>
+
+      <h3>2.2 Hair profile, calendar, diary, and personalization</h3>
+      <ul>
+        <li><strong>Hair profile and preferences:</strong> hair type, length, goals, desired wash frequency, recalculation preferences (“My rhythm”, “Balanced”, “My days”), and workout/gym preferences.</li>
+        <li><strong>Calendar and Rhythm:</strong> Rhythm configuration (and change history to enable restoration), logged plans/events, workouts, treatments, postponed or moved washes, and plan state.</li>
+        <li><strong>Daily entries (Diary):</strong> logged dates, action type (e.g., Wash Day, Refresh, Hair Up, Heat Styling, Dry Shampoo), overall rating, outcome (“how it went”), optional notes written by you, daily weather tag, list of products used, and recipe steps saved in <em>Ricrea</em>.</li>
+        <li><strong>Your products:</strong> name, brand, category, optional barcode, ingredients list (INCI), and references to any public Open Beauty Facts thumbnails.</li>
+        <li><strong>Streak, mascot, and app state:</strong> streak days, mascot growth stage, virtual coins earned from logging and items unlocked in the Salon/Wardrobe, local reminder preferences, Live Activity preference, and the status (with timestamp) of your consent for monthly AI analysis.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>Note on sensitive data:</strong> Crini is a personal cosmetic and hair routine organizer, not a medical app. Please <strong>do not enter health data or medical/dermatological diagnoses</strong> (Art. 9 GDPR) or personal data of third parties into free-text Diary notes.
+      </div>
+    </section>
+
+    <section id="photos">
+      <h2>3. Hair and product photos (device-only storage)</h2>
+      <div class="callout verde">
+        <strong>Your photos never leave your phone.</strong> Neither hair photos taken in the Diary nor photos of your products are ever uploaded to Crini servers, Supabase Storage, or any artificial intelligence service.
+      </div>
+      <ul>
+        <li><strong>Where they are stored:</strong> images are compressed on your phone and stored exclusively in the app’s private local directory on your device. For hair photos only, if you keep the dedicated option enabled, the app also saves a copy in the <strong>“Crini”</strong> album in Apple Photos on iOS so they remain yours and recoverable even if you change devices.</li>
+        <li><strong>What goes into the database:</strong> your server account stores only a technical local reference (a UUID and image dimensions), without the image file itself.</li>
+        <li><strong>Required iOS permissions:</strong> access to the <strong>Camera</strong> and <strong>Photo Library</strong> is requested only when you choose to take or import a photo or scan a product barcode, and can be changed or revoked at any time in iOS Settings.</li>
+      </ul>
+    </section>
+
+    <section id="weather">
+      <h2>4. Approximate location and Hair Weather</h2>
+      <p>The “Hair Weather” feature on the Home screen is <strong>optional</strong> and requests location permission strictly <strong>“While Using the App”</strong> (never in the background).</p>
+      <ul>
+        <li><strong>Location minimization:</strong> the app requests low-accuracy location from iOS, rounds coordinates on-device to roughly <strong>1 km</strong>, and sends them to our weather server function. The server further rounds coordinates to a <strong>~5 km grid</strong> and queries <strong>Apple WeatherKit</strong> for humidity, dew point, temperature, wind, precipitation, and UV index.</li>
+        <li><strong>City name:</strong> to display the place name on the card, the app uses iOS system reverse geocoding directly on your device.</li>
+        <li><strong>No location history:</strong> your location is never linked to your user profile or saved in a server history log. Server-side, only an anonymous shared cache per 5 km geographic cell exists (valid 25 minutes, up to 2 hours on network error). On your device, the latest weather is cached locally for up to 2 hours and cleared on sign-out or account deletion.</li>
+      </ul>
+    </section>
+
+    <section id="barcode">
+      <h2>5. Barcode scanning and Open Beauty Facts</h2>
+      <p>When you scan a product barcode to add it to your list, the app first checks your local products and Crini’s built-in catalog. Only if the product is not found does your device query the public <strong>Open Beauty Facts</strong> API (<code>world.openbeautyfacts.org</code>) directly.</p>
+      <ul>
+        <li><strong>Data transmitted:</strong> solely the scanned barcode, the app’s technical user-agent header (<code>Crini/&lt;version&gt; (api@crini.app)</code>), and the technical IP address of the network request. Your name, email address, and account ID are never sent.</li>
+        <li><strong>Thumbnails:</strong> if the product has a public image on <code>images.openbeautyfacts.org</code>, your device may load it to display it in the product card.</li>
+      </ul>
+    </section>
+
+    <section id="ai">
+      <h2>6. Monthly AI analysis (Riccap AI)</h2>
+      <p>Inside the monthly <strong>Riccap</strong> summary, Crini can offer a personalized reading generated by a third-party artificial intelligence model. This feature is <strong>strictly optional (opt-in)</strong>.</p>
+      <ul>
+        <li><strong>Explicit, revocable consent:</strong> no data is sent to AI until you actively grant consent on the dedicated in-app consent screen (no pre-checked boxes). You can turn the feature on or off at any time in <em>Settings › Monthly AI analysis</em>. If you decline or turn it off, every other feature in the app and all other Riccap cards remain fully usable.</li>
+        <li><strong>Artificial Intelligence provider:</strong> <strong>Anthropic PBC</strong> (commercial <em>Claude</em> API service, Haiku model). Before any activation, the app always explicitly names the active AI provider on the consent screen.</li>
+        <li><strong>Data sent (at most once per completed month):</strong> dates and action types of entries logged in that month, ratings and outcomes (“how it went”), text notes and <em>Ricrea</em> steps written by you, product names only, daily weather label, and your hair type and length.</li>
+        <li><strong>Data NEVER sent:</strong> hair or product photos, your name, email address, account ID, GPS coordinates, or subscription data.</li>
+        <li><strong>Processing by the AI provider:</strong> requests are made through commercial API terms that exclude using submitted data to train AI models. The resulting analysis text is stored in your Supabase account so you can re-read it without sending the month again.</li>
+      </ul>
+    </section>
+
+    <section id="subscriptions">
+      <h2>7. Crini Pro subscription and payments</h2>
+      <p>The <strong>Crini Pro</strong> subscription is purchased, billed, renewed, and managed entirely through the <strong>Apple App Store (StoreKit)</strong>.</p>
+      <ul>
+        <li><strong>No payment details on our servers:</strong> Crini does not receive, process, or store payment card numbers, bank details, or billing addresses.</li>
+        <li><strong>Sync with RevenueCat:</strong> we use <strong>RevenueCat Inc.</strong> to validate Apple purchase receipts and sync subscription status (active “Crini Pro”, expired, monthly/annual plan, introductory offer eligibility) linked to your Supabase user ID, so your subscription follows your Crini account.</li>
+      </ul>
+    </section>
+
+    <section id="notifications">
+      <h2>8. Local notifications, Widgets, Live Activity, and updates</h2>
+      <ul>
+        <li><strong>Local notifications:</strong> the daily logging reminder is scheduled entirely on your iPhone via iOS (<code>expo-notifications</code>). We do not collect remote push tokens and do not send promotional or marketing notifications.</li>
+        <li><strong>Widgets and Live Activity:</strong> Home Screen widgets and the Lock Screen Live Activity (off by default and enabled only at your explicit choice) operate locally on your device via an iOS App Group (<code>group.com.crini.app</code>) to display only your streak and mascot.</li>
+        <li><strong>App updates (Expo Updates):</strong> the app may automatically check for technical updates via <code>u.expo.dev</code> (650 Industries, Inc.), transmitting only essential technical metadata (app version, runtime/iOS version, technical IP address).</li>
+        <li><strong>No tracking or advertising:</strong> Crini declares <code>NSPrivacyTracking = false</code>, integrates no ad networks, does not track users across third-party apps or websites, and uses no third-party behavioral analytics SDKs.</li>
+      </ul>
+    </section>
+
+    <section id="website">
+      <h2>9. crini.app website and zero cookies</h2>
+      <p>The website <strong>https://crini.app</strong> (including informational and legal pages) is a static informational site:</p>
+      <ul>
+        <li><strong>Zero cookies and zero profiling localStorage:</strong> the website installs no non-essential technical cookies, analytics cookies, advertising cookies, or third-party tracking pixels.</li>
+        <li><strong>Self-hosted fonts:</strong> typefaces are hosted directly on the site’s domain with no calls to Google Fonts or external CDNs.</li>
+        <li><strong>Technical server logs:</strong> the site’s hosting infrastructure may temporarily log technical connection data (IP address, date/time, requested page, browser user-agent) solely to deliver web pages and protect the server against abuse or attacks.</li>
+      </ul>
+    </section>
+
+    <section id="legal-bases">
+      <h2>10. Purposes and legal bases for processing</h2>
+      <div class="tab-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Purpose</th>
+              <th>Data involved</th>
+              <th>Legal basis (GDPR)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Account creation and management, authentication, Rhythm calculation, calendar, diary, Ricrea, statistical Riccap, and Salon</td>
+              <td>Account data, hair profile, calendar, daily logs, products, app state</td>
+              <td>Performance of a contract / service requested by the user (Art. 6(1)(b))</td>
+            </tr>
+            <tr>
+              <td>Verification, activation, and synchronization of Crini Pro subscription</td>
+              <td>User ID, App Store purchase history/status via RevenueCat</td>
+              <td>Performance of a contract (Art. 6(1)(b))</td>
+            </tr>
+            <tr>
+              <td>Monthly AI diary analysis (Riccap AI)</td>
+              <td>Monthly diary entries (without photos, name, or email)</td>
+              <td>Explicit, freely given, and always revocable consent (Art. 6(1)(a))</td>
+            </tr>
+            <tr>
+              <td>Hair Weather via approximate location; access to camera, photo library, local notifications, and Live Activity</td>
+              <td>Rounded coordinates (~1 km / ~5 km); local iOS permissions</td>
+              <td>Explicit user consent / authorization (Art. 6(1)(a))</td>
+            </tr>
+            <tr>
+              <td>System security, abuse prevention (rate-limiting), technical update delivery, and website operation</td>
+              <td>Technical network data (IP, security counters, app version)</td>
+              <td>Legitimate interest of the Controller in security and service continuity (Art. 6(1)(f))</td>
+            </tr>
+            <tr>
+              <td>Customer support and responding to privacy requests</td>
+              <td>Email address and contents of the message sent by the user</td>
+              <td>Pre-contractual/contractual steps (Art. 6(1)(b)) or legal obligation (Art. 6(1)(c))</td>
+            </tr>
+            <tr>
+              <td>Legal, tax, or judicial authority compliance</td>
+              <td>Data strictly relevant to the obligation</td>
+              <td>Legal obligation (Art. 6(1)(c))</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Providing data required for your account and core app functionality is necessary to deliver the service; not providing optional data (photos, weather location, barcode scans, AI consent, notifications, Live Activity) does not prevent you from using the app.</p>
+    </section>
+
+    <section id="recipients">
+      <h2>11. Third-party providers and international transfers</h2>
+      <p>Your data is never sold or disclosed to third parties for advertising purposes. To deliver the service we rely on selected technology providers acting as Data Processors (Art. 28 GDPR) or independent controllers for platform services:</p>
+      <div class="tab-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Provider</th>
+              <th>Role in the service</th>
+              <th>Location / Transfer safeguards</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Supabase Inc.</strong></td>
+              <td>PostgreSQL database, account authentication, and server Edge Functions</td>
+              <td>Data hosted in the <strong>EU (Ireland, <code>eu-west-1</code>)</strong>; GDPR DPA and Standard Contractual Clauses (SCCs) with Supabase Inc. (USA)</td>
+            </tr>
+            <tr>
+              <td><strong>Apple Inc.</strong></td>
+              <td>App Store distribution, StoreKit payments, Sign in with Apple, Apple WeatherKit</td>
+              <td>USA / Ireland (Apple Distribution International Ltd.); SCCs and Apple safeguards</td>
+            </tr>
+            <tr>
+              <td><strong>RevenueCat Inc.</strong></td>
+              <td>App Store subscription status synchronization by user ID</td>
+              <td>USA; EU-US Data Privacy Framework (DPF) / Standard Contractual Clauses (SCCs)</td>
+            </tr>
+            <tr>
+              <td><strong>Anthropic PBC</strong></td>
+              <td>Generation of monthly Riccap AI analysis (only if explicitly enabled)</td>
+              <td>USA; commercial API with no training on submitted data, Standard Contractual Clauses (SCCs)</td>
+            </tr>
+            <tr>
+              <td><strong>Google LLC</strong></td>
+              <td>OAuth authentication only if you choose “Continue with Google”</td>
+              <td>USA / Ireland (Google Ireland Ltd.); EU-US DPF and SCCs</td>
+            </tr>
+            <tr>
+              <td><strong>Open Beauty Facts</strong></td>
+              <td>Product lookup by barcode only (when you scan)</td>
+              <td>France (EU), non-profit association</td>
+            </tr>
+            <tr>
+              <td><strong>650 Industries, Inc. (Expo)</strong></td>
+              <td>Checking and delivering technical app updates (Expo Updates)</td>
+              <td>USA; Standard Contractual Clauses (SCCs)</td>
+            </tr>
+            <tr>
+              <td><strong>Zoho Corporation B.V.</strong></td>
+              <td>Hosting of <code>@crini.app</code> email mailboxes (support and privacy)</td>
+              <td>EU (Netherlands / Zoho EU European data centers)</td>
+            </tr>
+            <tr>
+              <td><strong>Resend (Plus Five Five, Inc.)</strong></td>
+              <td>Automated transactional account emails from <code>mail.crini.app</code> (email confirmation, OTP codes, password reset)</td>
+              <td>USA / SMTP delivery on AWS SES EU infrastructure (Ireland, <code>eu-west-1</code>); Standard Contractual Clauses (SCCs)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Whenever data is transferred outside the European Economic Area (in particular to the United States), transfers comply with Chapter V of the GDPR based on adequacy decisions (such as the <em>EU-US Data Privacy Framework</em> where certified) or the European Commission’s <strong>Standard Contractual Clauses (SCCs)</strong>, supplemented by technical encryption and data minimization measures.</p>
+    </section>
+
+    <section id="retention">
+      <h2>12. Data retention and account deletion</h2>
+      <ul>
+        <li><strong>Account duration:</strong> we retain your profile, calendar, diary, products, and preferences for as long as your account remains active.</li>
+        <li><strong>Immediate in-app deletion:</strong> you can permanently delete your account at any time from <em>Profile › Settings › Delete account</em>, or (even without an active subscription) from <em>Account › Delete account</em> on the Crini Pro screen. Deletion permanently and irreversibly removes your account and associated data on Supabase, deletes your subscriber profile on RevenueCat, revokes your Apple sign-in token (if you signed in with Apple), and wipes caches and photos stored in the app’s local folder on that device.</li>
+        <li><strong>Copies in Apple Photos and Apple subscription:</strong> deleting your account does not delete photo copies saved in the “Crini” album of Apple Photos (which remain under your control) and <strong>does not automatically cancel an active Crini Pro subscription</strong>, which must be managed in <em>iPhone Settings › [Your Name] › Subscriptions</em>.</li>
+        <li><strong>Security backups and technical logs:</strong> encrypted infrastructure database backups are automatically overwritten according to the provider’s technical cycles (typically within 30 days). Anonymous geographic-cell weather caches expire within 2 hours.</li>
+        <li><strong>Support or privacy emails:</strong> retained only for as long as strictly necessary to handle your request and comply with legal obligations or establish/defend legal claims.</li>
+      </ul>
+    </section>
+
+    <section id="security">
+      <h2>13. Security measures</h2>
+      <p>We implement technical and organizational measures appropriate to the risk, including: encrypted transmission via HTTPS/TLS, per-user logical isolation via database <em>Row Level Security</em> (RLS), storage of session tokens in iOS’s encrypted secure storage (Keychain / SecureStore), automatic revocation of other sessions on password change, server-side rate-limiting on Edge Functions, and minimization of data shared with third parties.</p>
+    </section>
+
+    <section id="minors">
+      <h2>14. Minimum age and protection of minors</h2>
+      <p>Crini is intended for users aged at least <strong>14 years</strong> (the digital consent threshold set by Article 2-quinquies of the Italian Privacy Code). If you reside in another EU Member State where local law sets a higher age threshold (up to 16 years), using the app requires the authorization of a holder of parental responsibility. We do not knowingly collect personal data from minors below the applicable threshold: if you believe a minor has provided data without required authorization, please contact <a href="mailto:privacy@crini.app">privacy@crini.app</a> for prompt removal.</p>
+    </section>
+
+    <section id="rights">
+      <h2>15. Your rights under the GDPR</h2>
+      <p>At any time you may exercise the rights granted under Articles 15–22 of the GDPR:</p>
+      <ul>
+        <li><strong>Access (Art. 15):</strong> obtain confirmation of whether your data is processed and receive a copy of it.</li>
+        <li><strong>Rectification (Art. 16):</strong> correct inaccurate or incomplete data (many fields can be edited directly in the app).</li>
+        <li><strong>Erasure (Art. 17):</strong> delete your data independently via “Delete account” in the app or by emailing us.</li>
+        <li><strong>Restriction of processing (Art. 18)</strong> and <strong>Objection (Art. 21)</strong> in the cases provided by law.</li>
+        <li><strong>Data portability (Art. 20):</strong> receive data you provided in a structured, commonly used, machine-readable format.</li>
+        <li><strong>Withdrawal of consent (Art. 7):</strong> withdraw consent at any time (e.g., Riccap AI in app Settings; location/camera/notifications in iOS Settings), without affecting the lawfulness of processing based on consent before its withdrawal.</li>
+      </ul>
+      <p>To exercise any right, email <a href="mailto:privacy@crini.app">privacy@crini.app</a>: we will respond without undue delay and within <strong>30 days</strong> (extendable by up to 60 additional days in cases of particular complexity under the GDPR).</p>
+      <p>You also have the right to lodge a complaint with a competent supervisory authority — in Italy, the <strong>Garante per la protezione dei dati personali</strong> (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">www.garanteprivacy.it</a>) — or with the data protection authority of the EU country where you habitually reside or work.</p>
+    </section>
+
+    <section id="changes">
+      <h2>16. Changes to this policy</h2>
+      <p>We may update this Privacy Policy to reflect new app features, provider changes, or regulatory updates. The “Last updated” date at the top of this page always indicates the current version. For material changes affecting your rights or how we process data, we will notify you clearly in the app or by email.</p>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <span>© 2026 Crini — Daniele Colautti</span>
+    <div class="foot-links">
+      <a href="../../index.html">Home</a>
+      <a href="index.html">Privacy</a>
+      <a href="../termini/index.html">Terms &amp; EULA</a>
+      <a href="../supporto/index.html">Support</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

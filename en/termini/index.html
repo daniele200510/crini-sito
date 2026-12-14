@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terms of Service &amp; EULA — Crini</title>
+<meta name="description" content="Terms of Service and End User License Agreement (EULA) for the Crini iOS app and crini.app website, including Crini Pro subscription terms and mandatory Apple App Store clauses.">
+<meta name="theme-color" content="#F6EDDD">
+<link rel="alternate" hreflang="it" href="https://crini.app/termini/">
+<link rel="alternate" hreflang="en" href="https://crini.app/en/termini/">
+<link rel="icon" href="../../img/icona.png">
+<link rel="preload" href="../../font/Unbounded-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../../font/Unbounded-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Unbounded;src:url(../../font/Unbounded-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Unbounded;src:url(../../font/Unbounded-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:Unbounded;src:url(../../font/Unbounded-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+
+:root{
+  color-scheme:light;
+  --crema:#F6EDDD;
+  --carta:#FFF9F0;
+  --nero:#17110B;
+  --tenue:#5F5446;
+  --tenue-scuro:#BBAE9B;
+  --arancio:#FF6A13;
+  --filo:#E7DAC5;
+  --f-head:Unbounded,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-body:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--crema);color:var(--nero);font:400 16px/1.7 var(--f-body);-webkit-font-smoothing:antialiased}
+a{color:var(--nero);text-decoration-color:var(--arancio);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:#9E3B00}
+:focus-visible{outline:3px solid var(--arancio);outline-offset:3px;border-radius:10px}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:960px;margin:0 auto;padding:20px max(5vw,16px) 10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 20px/1 var(--f-head);letter-spacing:-.02em}
+.logo img{width:38px;height:38px;border-radius:10px;display:block}
+.nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.nav>a{text-decoration:none;font:500 13px/1 var(--f-head);padding:10px 13px;border-radius:99px;transition:background-color .2s}
+.nav>a:hover,.nav>a[aria-current="page"]{background:rgba(23,17,11,.08);color:var(--nero)}
+.lang{display:inline-flex;align-items:center;gap:2px;margin-left:6px;padding:3px;border:1px solid var(--filo);border-radius:99px;background:var(--carta)}
+.lang a,.lang span{text-decoration:none;font:600 11.5px/1 var(--f-head);padding:6px 9px;border-radius:99px;letter-spacing:.03em;transition:background-color .2s,color .2s}
+.lang a{color:var(--tenue)}
+.lang a:hover{background:rgba(23,17,11,.08);color:var(--nero)}
+.lang span[aria-current="true"]{background:var(--nero);color:var(--crema)}
+
+main{max-width:960px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) clamp(56px,8vw,96px)}
+.hero-doc{margin-bottom:28px}
+.occhiello{display:inline-block;font:500 12px/1.2 var(--f-head);letter-spacing:.04em;text-transform:uppercase;color:var(--tenue);margin-bottom:10px}
+h1{font:600 clamp(26px,4vw,40px)/1.12 var(--f-head);letter-spacing:-.025em;margin:0}
+.meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--tenue)}
+.lead{margin-top:16px;font-size:17px;color:var(--tenue);max-width:65ch}
+
+.indice{background:rgba(255,249,240,.65);border:1px solid var(--filo);border-radius:20px;padding:18px 22px;margin:24px 0 32px}
+.indice strong{display:block;font:600 13px/1.3 var(--f-head);text-transform:uppercase;letter-spacing:.04em;color:var(--tenue);margin-bottom:10px}
+.indice ol{margin:0;padding-left:20px;columns:2;column-gap:28px;font-size:14.5px}
+.indice li{margin-bottom:6px;break-inside:avoid}
+@media(max-width:680px){.indice ol{columns:1}}
+
+.doc{background:var(--carta);border-radius:28px;padding:clamp(22px,3.6vw,44px);box-shadow:0 28px 56px -36px rgba(80,50,15,.32)}
+.doc section{padding-top:28px;margin-top:28px;border-top:1px solid var(--filo)}
+.doc section:first-child{padding-top:0;margin-top:0;border-top:0}
+.doc h2{font:600 clamp(18px,2.2vw,22px)/1.25 var(--f-head);letter-spacing:-.02em;margin:0 0 12px}
+.doc h3{font:600 15.5px/1.35 var(--f-head);letter-spacing:-.01em;margin:20px 0 8px}
+.doc p{margin:0 0 12px}
+.doc p:last-child{margin-bottom:0}
+.doc ul,.doc ol{margin:8px 0 14px;padding-left:20px}
+.doc li{margin-bottom:7px}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--crema);padding:1px 6px;border-radius:6px}
+
+.callout{background:var(--crema);border-left:4px solid var(--arancio);border-radius:0 16px 16px 0;padding:14px 18px;margin:16px 0;font-size:15px}
+
+footer{background:var(--nero);color:var(--crema);padding:34px max(5vw,16px)}
+.foot-in{max-width:960px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px 24px;font-size:13px;color:var(--tenue-scuro)}
+.foot-links{display:flex;flex-wrap:wrap;gap:10px 18px}
+.foot-links a{color:var(--crema);text-decoration:none;font:500 12.5px/1 var(--f-head)}
+.foot-links a:hover{color:var(--arancio)}
+
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="../../index.html"><img src="../../img/icona.png" width="38" height="38" alt="">Crini</a>
+  <nav class="nav" aria-label="Legal documents">
+    <a href="../../index.html">Home</a>
+    <a href="../privacy/index.html">Privacy</a>
+    <a href="index.html" aria-current="page">Terms &amp; EULA</a>
+    <a href="../supporto/index.html">Support</a>
+    <span class="lang" aria-label="Language"><a href="../../termini/index.html" hreflang="it" lang="it">IT</a><span aria-current="true">EN</span></span>
+  </nav>
+</header>
+
+<main>
+  <header class="hero-doc">
+    <span class="occhiello">Legal documents · License agreement</span>
+    <h1>Terms of Service &amp; EULA</h1>
+    <div class="meta">
+      <span><strong>Last updated:</strong> December 14, 2026</span>
+      <span><strong>Version:</strong> 1.0</span>
+      <span><strong>App:</strong> Crini for iOS (<code>com.crini.app</code>) and <code>crini.app</code> website</span>
+    </div>
+    <p class="lead">These Terms of Service and End User License Agreement (“Terms” or “EULA”) govern your use of the Crini iOS app and the crini.app website. By using the app or creating an account, you agree to these Terms in full.</p>
+  </header>
+
+  <nav class="indice" aria-label="Terms table of contents">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#provider">Service provider and acceptance</a></li>
+      <li><a href="#eligibility">Age requirements and account</a></li>
+      <li><a href="#service">Service description and non-medical notice</a></li>
+      <li><a href="#subscription">Crini Pro subscription, renewals, and refunds</a></li>
+      <li><a href="#content">User content, local photos, and virtual Salon</a></li>
+      <li><a href="#ai">Optional AI features (Riccap AI)</a></li>
+      <li><a href="#conduct">Acceptable use and restrictions</a></li>
+      <li><a href="#ip">Intellectual property and third-party licenses</a></li>
+      <li><a href="#apple-eula">Mandatory Apple license terms (iOS EULA)</a></li>
+      <li><a href="#liability">Availability and limitation of liability</a></li>
+      <li><a href="#termination">Account suspension and termination</a></li>
+      <li><a href="#changes">Changes to these Terms</a></li>
+      <li><a href="#law">Governing law and jurisdiction</a></li>
+    </ol>
+  </nav>
+
+  <article class="doc">
+    <section id="provider">
+      <h2>1. Service provider and acceptance</h2>
+      <p>The mobile application <strong>Crini</strong> (<code>com.crini.app</code>) and the website <strong>https://crini.app</strong> are developed and operated by <strong>Daniele Colautti</strong> (Italy), reachable by email at <a href="mailto:support@crini.app">support@crini.app</a> (and <a href="mailto:privacy@crini.app">privacy@crini.app</a> for personal data protection matters).</p>
+      <p>By downloading, installing, or using Crini, you confirm that you have read and accepted these Terms and EULA, and that you have reviewed our <a href="../privacy/index.html">Privacy Policy</a>. If you do not agree to these Terms, do not use the application.</p>
+    </section>
+
+    <section id="eligibility">
+      <h2>2. Age requirements and account</h2>
+      <ul>
+        <li><strong>Minimum age:</strong> to create an account and use Crini you must be at least <strong>14 years old</strong> (or any higher minimum age required by the laws of your EU Member State of residence, unless validly authorized by a holder of parental responsibility). Paid App Store subscriptions are additionally subject to Apple Account requirements and parental controls (such as “Ask to Buy”).</li>
+        <li><strong>Account creation and security:</strong> you can sign in using Email and password, Sign in with Apple, or Sign in with Google. You are responsible for keeping your account credentials confidential and for all activity conducted under your account.</li>
+        <li><strong>Accuracy:</strong> you agree to provide accurate registration information and to notify us promptly of any unauthorized use of your account by writing to <a href="mailto:support@crini.app">support@crini.app</a>.</li>
+      </ul>
+    </section>
+
+    <section id="service">
+      <h2>3. Service description and non-medical notice</h2>
+      <p>Crini is a personal hair care routine organizer: it lets you set your Rhythm, recalculate your week around plans and workouts, log your days in the Calendar/Diary, catalog your products, save and repeat your steps with <em>Ricrea</em>, view your monthly <em>Riccap</em> summary, and customize your mascot with your daily streak.</p>
+
+      <div class="callout">
+        <strong>Important notice — Not medical, dermatological, or trichological advice:</strong> Crini is not a medical device and does not provide medical, dermatological, or trichological advice, diagnosis, treatment, or prescriptions. All guidance shown in the app — including weather alerts, product or ingredient (INCI) information, and optional AI-generated monthly summaries — is solely for informational and everyday cosmetic planning purposes. If you experience scalp conditions, abnormal hair loss, allergic reactions, or irritation, always consult a physician, dermatologist, or qualified healthcare professional.
+      </div>
+    </section>
+
+    <section id="subscription">
+      <h2>4. Crini Pro subscription, renewals, cancellation, and refunds</h2>
+      <h3>4.1 Subscription access (Crini Pro)</h3>
+      <p>After initial setup (onboarding), using the app’s features requires an active <strong>Crini Pro</strong> subscription. The subscription is offered on an <strong>Annual</strong> or <strong>Monthly</strong> basis at the exact price displayed on the in-app purchase screen in your local currency and confirmed on the Apple payment sheet before you are charged.</p>
+
+      <h3>4.2 Billing and auto-renewal</h3>
+      <ul>
+        <li>Payment is charged to your <strong>Apple Account</strong> upon confirmation of purchase.</li>
+        <li>The subscription <strong>automatically renews</strong> for the same duration and at the same price unless auto-renew is turned off at least <strong>24 hours before</strong> the end of the current period.</li>
+        <li>Your Apple Account will be charged for renewal within 24 hours prior to the end of the current period.</li>
+      </ul>
+
+      <h3>4.3 Free trials or introductory offers</h3>
+      <p>If a free trial or introductory offer is made available on App Store Connect, its duration and subsequent price are clearly displayed prior to confirmation only to users eligible under Apple’s criteria. Any unused portion of a free trial period is forfeited when you purchase a paid subscription.</p>
+
+      <h3>4.4 Managing, canceling, and restoring</h3>
+      <ul>
+        <li>You can manage or cancel your subscription at any time in your Apple device settings: <strong>Settings › [Your Name] › Subscriptions › Crini</strong> (or by tapping your Crini Pro status on the Profile screen in the app). Cancellation stops the next renewal and keeps access active until the end of the period already paid for.</li>
+        <li>Uninstalling the app or deleting your Crini account <strong>does not automatically cancel your Apple subscription</strong>: always remember to cancel it in iOS Subscriptions settings.</li>
+        <li>If you switch iPhones or reinstall the app with the same account, you can use the <strong>“Restore”</strong> button on the Crini Pro screen to resync an active subscription.</li>
+      </ul>
+
+      <h3>4.5 Withdrawal and refunds</h3>
+      <p>Because all in-app purchases are processed and billed directly by Apple via the App Store, we do not have access to your payment methods and cannot issue direct refunds. Any cancellation or refund requests must be submitted to Apple via <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a>, subject to the Apple Media Services Terms and Conditions and mandatory consumer rights under European and Italian law (Italian Consumer Code, Legislative Decree No. 206/2005).</p>
+
+      <h3>4.6 Price changes</h3>
+      <p>We may change subscription prices in the future. Any price increases will apply only to subsequent renewal periods in compliance with Apple App Store notice and consent rules; if you do not agree, you may always cancel before your renewal date.</p>
+    </section>
+
+    <section id="content">
+      <h2>5. User content, local photos, and virtual Salon</h2>
+      <ul>
+        <li><strong>Ownership of your content:</strong> you remain the sole owner of all content you enter into the app (notes, <em>Ricrea</em> recipes, product lists, photos). You grant us solely a limited, non-exclusive, revocable technical license to store, process, and display that content strictly as needed to provide the service (including optional monthly AI analysis, only if explicitly authorized by you).</li>
+        <li><strong>Local photo safekeeping:</strong> hair and product photos are stored only on your device (and, if enabled for hair photos, copied to the “Crini” album in Apple Photos). Because Crini does not upload or keep copies of your photos on our servers, you are solely responsible for backing up your device or iCloud/Photos library; Crini cannot recover photos lost due to device loss, damage, or reset.</li>
+        <li><strong>Virtual coins, Salon, and Wardrobe:</strong> coins earned by logging days and mascot accessories are <strong>purely virtual</strong> gamification items: they cannot be purchased with real money, have no monetary value, are non-transferable, and carry no right to refund or cash conversion.</li>
+      </ul>
+    </section>
+
+    <section id="ai">
+      <h2>6. Optional AI features (Riccap AI)</h2>
+      <p>The monthly AI reading in <em>Riccap</em> is optional and activates only upon explicit consent, which you can revoke anytime in Settings. You acknowledge that AI-generated content is produced automatically from the notes and logs recorded during the month: it may be incomplete or inaccurate and should be evaluated using your own judgment. You must not enter sensitive health data or third-party personal data without a lawful basis into notes subject to analysis.</p>
+    </section>
+
+    <section id="conduct">
+      <h2>7. Acceptable use and restrictions</h2>
+      <p>You agree to use Crini solely for personal, non-commercial purposes in compliance with applicable law and these Terms. You must not:</p>
+      <ul>
+        <li>copy, decompile, reverse engineer, modify, or create derivative works from the app’s code, algorithms, or graphic assets, except to the mandatory extent permitted by law;</li>
+        <li>bypass or attempt to bypass security measures, authentication checks, rate limits, or subscription verification;</li>
+        <li>use automated systems, bots, or scraping to access Crini’s APIs or servers;</li>
+        <li>use the app in any unlawful, fraudulent manner or in violation of third-party rights.</li>
+      </ul>
+    </section>
+
+    <section id="ip">
+      <h2>8. Intellectual property and third-party licenses</h2>
+      <p>The <strong>Crini</strong> name, logo, mascots, illustrations, interface, copy, structure, and code of the application and website are protected by copyright and intellectual property laws and belong to Daniele Colautti or their respective licensors. No intellectual property rights are transferred to you beyond the limited license granted in these Terms.</p>
+      <p>Crini integrates third-party data and resources subject to their respective licenses and attributions:</p>
+      <ul>
+        <li><strong>Weather data:</strong> provided via <strong>Apple WeatherKit</strong> (<a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener noreferrer">Apple WeatherKit data sources</a>).</li>
+        <li><strong>Product data from barcode scanning:</strong> where sourced from <a href="https://world.openbeautyfacts.org" target="_blank" rel="noopener noreferrer">Open Beauty Facts</a>, made available under the <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener noreferrer">Open Database License (ODbL)</a>. Crini does not warrant the completeness or ongoing accuracy of product sheets or INCI lists from public databases: always check the physical product label before use.</li>
+        <li><strong>Typefaces:</strong> the <em>Unbounded</em> typeface is distributed under the SIL Open Font License 1.1.</li>
+      </ul>
+    </section>
+
+    <section id="apple-eula">
+      <h2>9. Mandatory Apple license terms (iOS EULA)</h2>
+      <p>Because Crini is distributed through the Apple Inc. (“Apple”) App Store, the following terms form an integral and binding part of this End User License Agreement (EULA):</p>
+      <ol>
+        <li><strong>Acknowledgement:</strong> this EULA is concluded solely between you and Daniele Colautti (Crini), and not with Apple. Daniele Colautti (Crini), not Apple, is solely responsible for the Crini application and its content. To the extent this EULA provides usage rules that are less restrictive than, or in conflict with, the Apple Media Services Terms and Conditions, the Apple Media Services Terms and Conditions prevail.</li>
+        <li><strong>Scope of license:</strong> the license granted to you for Crini is limited to a non-transferable, personal, non-exclusive license to use the application on any Apple-branded products that you own or control and as permitted by the Usage Rules set forth in the Apple Media Services Terms and Conditions (except that the application may be accessed and used by other accounts associated with the purchaser via Family Sharing or volume purchasing, where applicable).</li>
+        <li><strong>Maintenance and support:</strong> Daniele Colautti (Crini) is solely responsible for providing any maintenance and support services with respect to Crini, as specified in these Terms or as required under applicable law. You and Crini acknowledge that Apple has no obligation whatsoever to furnish any maintenance and support services with respect to the application.</li>
+        <li><strong>Warranty:</strong> Daniele Colautti (Crini) is solely responsible for any product warranties, whether express or implied by law, to the extent not effectively disclaimed. In the event of any failure of Crini to conform to any applicable warranty, you may notify Apple, and Apple will refund the purchase price (if any) for the application to you; to the maximum extent permitted by applicable law, Apple will have no other warranty obligation whatsoever with respect to Crini, and any other claims, losses, liabilities, damages, costs, or expenses attributable to any failure to conform to any warranty will be Crini’s sole responsibility.</li>
+        <li><strong>Product claims:</strong> you and Crini acknowledge that Crini, not Apple, is responsible for addressing any claims by you or any third party relating to the application or your possession and/or use of it, including, but not limited to: (i) product liability claims; (ii) any claim that the application fails to conform to any applicable legal or regulatory requirement; and (iii) claims arising under consumer protection, privacy, or similar legislation.</li>
+        <li><strong>Intellectual property rights:</strong> you and Crini acknowledge that, in the event of any third-party claim that Crini or your possession and use of Crini infringes that third party’s intellectual property rights, Crini — not Apple — will be solely responsible for the investigation, defense, settlement, and discharge of any such intellectual property infringement claim.</li>
+        <li><strong>Legal compliance:</strong> you represent and warrant that: (i) you are not located in a country that is subject to a U.S. Government embargo, or that has been designated by the U.S. Government as a “terrorist supporting” country; and (ii) you are not listed on any U.S. Government list of prohibited or restricted parties.</li>
+        <li><strong>Developer name and contact information:</strong> any end-user questions, complaints, or claims with respect to Crini should be directed to: <strong>Daniele Colautti (Crini), Italy</strong> — email <a href="mailto:support@crini.app">support@crini.app</a> (for privacy requests: <a href="mailto:privacy@crini.app">privacy@crini.app</a>).</li>
+        <li><strong>Third-party terms of agreement:</strong> you must comply with all applicable third-party terms of agreement when using Crini (for example, your wireless data service agreement).</li>
+        <li><strong>Third-party beneficiary:</strong> you and Crini acknowledge and agree that Apple, and Apple’s subsidiaries, are third-party beneficiaries of this EULA, and that, upon your acceptance of these Terms, Apple will have the right (and will be deemed to have accepted the right) to enforce this EULA against you as a third-party beneficiary thereof.</li>
+      </ol>
+      <p>Where Apple’s Standard EULA (<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple Standard EULA</a>) applies on Crini’s App Store listing, these Terms apply as a supplement for all Crini-specific service terms.</p>
+    </section>
+
+    <section id="liability">
+      <h2>10. Service availability and limitation of liability</h2>
+      <p>We work to keep Crini reliable, secure, and up to date, but we cannot guarantee that the app or connected third-party services (such as weather, barcode lookup, or AI analysis) will always be free from interruptions, delays, or technical errors.</p>
+      <p>To the maximum extent permitted by applicable law, the application is provided “as is” and “as available.” Crini is not liable for indirect or consequential damages, loss of data stored solely locally on your device (including local photos), or cosmetic outcomes resulting from products or routines chosen by you.</p>
+      <p><strong>Mandatory consumer rights:</strong> nothing in these Terms excludes or limits our liability for willful misconduct, gross negligence, death, or personal injury, nor affects mandatory consumer rights granted under Italian and European law (including the statutory warranty of conformity for digital services under Articles 135-octies et seq. of the Italian Consumer Code).</p>
+    </section>
+
+    <section id="termination">
+      <h2>11. Account suspension and termination</h2>
+      <p>You may close and permanently delete your account at any time directly inside the app (<em>Profile › Settings › Delete account</em> or <em>Account › Delete account</em> on the Crini Pro screen). We reserve the right to suspend or terminate an account in the event of serious or repeated breaches of these Terms, technical abuse of our infrastructure, or fraud, notifying the user where permitted by law.</p>
+    </section>
+
+    <section id="changes">
+      <h2>12. Changes to these Terms</h2>
+      <p>We may update these Terms to reflect new app features or legal changes. The current version is always published at this address with the “Last updated” date. For material changes, we will notify users with reasonable advance notice; if you do not wish to accept them, you may cancel your subscription before renewal and delete your account.</p>
+    </section>
+
+    <section id="law">
+      <h2>13. Governing law and jurisdiction</h2>
+      <p>These Terms are governed by <strong>Italian law</strong>, without prejudice to mandatory consumer protection provisions of the EU country where you habitually reside (Regulation (EC) No. 593/2008 “Rome I”).</p>
+      <p>For any dispute arising under these Terms, if you are acting as a consumer, the courts of your place of residence or domicile have exclusive and mandatory jurisdiction (Art. 66-bis of Italian Legislative Decree No. 206/2005). Before initiating legal proceedings, please contact us at <a href="mailto:support@crini.app">support@crini.app</a> so we can seek a quick, amicable resolution.</p>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <span>© 2026 Crini — Daniele Colautti</span>
+    <div class="foot-links">
+      <a href="../../index.html">Home</a>
+      <a href="../privacy/index.html">Privacy</a>
+      <a href="index.html">Terms &amp; EULA</a>
+      <a href="../supporto/index.html">Support</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

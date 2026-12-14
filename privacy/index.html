@@ -6,6 +6,8 @@
 <title>Informativa sulla Privacy — Crini</title>
 <meta name="description" content="Informativa sul trattamento dei dati personali per l'app iOS Crini e il sito crini.app ai sensi del GDPR (Reg. UE 2016/679) e del Codice Privacy italiano.">
 <meta name="theme-color" content="#F6EDDD">
+<link rel="alternate" hreflang="it" href="https://crini.app/privacy/">
+<link rel="alternate" hreflang="en" href="https://crini.app/en/privacy/">
 <link rel="icon" href="../img/icona.png">
 <link rel="preload" href="../font/Unbounded-Medium.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="../font/Unbounded-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
@@ -38,9 +40,14 @@ a:hover{color:#9E3B00}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:960px;margin:0 auto;padding:20px max(5vw,16px) 10px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 20px/1 var(--f-head);letter-spacing:-.02em}
 .logo img{width:38px;height:38px;border-radius:10px;display:block}
-.nav{display:flex;gap:4px;flex-wrap:wrap}
-.nav a{text-decoration:none;font:500 13px/1 var(--f-head);padding:10px 13px;border-radius:99px;transition:background-color .2s}
-.nav a:hover,.nav a[aria-current="page"]{background:rgba(23,17,11,.08);color:var(--nero)}
+.nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.nav>a{text-decoration:none;font:500 13px/1 var(--f-head);padding:10px 13px;border-radius:99px;transition:background-color .2s}
+.nav>a:hover,.nav>a[aria-current="page"]{background:rgba(23,17,11,.08);color:var(--nero)}
+.lang{display:inline-flex;align-items:center;gap:2px;margin-left:6px;padding:3px;border:1px solid var(--filo);border-radius:99px;background:var(--carta)}
+.lang a,.lang span{text-decoration:none;font:600 11.5px/1 var(--f-head);padding:6px 9px;border-radius:99px;letter-spacing:.03em;transition:background-color .2s,color .2s}
+.lang a{color:var(--tenue)}
+.lang a:hover{background:rgba(23,17,11,.08);color:var(--nero)}
+.lang span[aria-current="true"]{background:var(--nero);color:var(--crema)}
 
 main{max-width:960px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) clamp(56px,8vw,96px)}
 .hero-doc{margin-bottom:28px}
@@ -99,6 +106,7 @@ footer{background:var(--nero);color:var(--crema);padding:34px max(5vw,16px)}
     <a href="index.html" aria-current="page">Privacy</a>
     <a href="../termini/index.html">Termini ed EULA</a>
     <a href="../supporto/index.html">Supporto</a>
+    <span class="lang" aria-label="Lingua"><span aria-current="true">IT</span><a href="../en/privacy/index.html" hreflang="en" lang="en">EN</a></span>
   </nav>
 </header>
 
